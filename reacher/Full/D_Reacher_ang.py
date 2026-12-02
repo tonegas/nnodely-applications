@@ -10,7 +10,7 @@ import nnodely  # o qualunque modulo ti serve da lì
 """
 
 
-# dont remove this: 
+# dont remove this:
 # export PYTHONPATH="/Users/zahra/Documents/Mojtaba/Python_libs/nnodely:$PYTHONPATH"
 
 import sys
@@ -18,49 +18,56 @@ import os
 sys.path.append(os.getcwd())
 #sys.path.append("/Users/zahra/Documents/Mojtaba/Python_libs/nnodely")
 
+# nnodely 2.0 runs on Keras 3: choose the backend before nnodely is imported ("jax" or "torch").
+os.environ.setdefault("KERAS_BACKEND", "jax")
+
+import pandas as pd
 from nnodely import *
+import keras  # imported after nnodely, which keeps the computation on the CPU
+
+set_seed(0)
+dt = 0.02  # sample time consistent with CSV
+
+#  Neural model to estimate l1 and l2
+
+# Inputs from dataset, one sample each
+theta1_data = Input('theta1_data', tw=1)
+theta2_data = Input('theta2_data', tw=1)
+x_tip_data  = Input('x_tip_data', tw=1)
+y_tip_data  = Input('y_tip_data', tw=1)
+T1_data     = Input('T1_data', tw=1)
+T2_data     = Input('T2_data', tw=1)
+thetadot1_data  = Input('thetadot1_data', tw=1)
+thetadot2_data  = Input('thetadot2_data', tw=1)
+#thetaddot1_data = Input('thetaddot1_data', tw=1)
+#thetaddot2_data = Input('thetaddot2_data', tw=1)
 
 
-#  Neural model to estimate l1 and l2 
-
-# Inputs from dataset
-theta1_data = Input('theta1_data')
-theta2_data = Input('theta2_data')
-x_tip_data  = Input('x_tip_data')
-y_tip_data  = Input('y_tip_data')
-T1_data     = Input('T1_data')
-T2_data     = Input('T2_data')
-thetadot1_data  = Input('thetadot1_data')
-thetadot2_data  = Input('thetadot2_data')
-#thetaddot1_data = Input('thetaddot1_data')
-#thetaddot2_data = Input('thetaddot2_data')
-
-
-m  = Parameter('m', values=2.8)  
+m  = Parameter('m', value=2.8)
 #m= 1.6
-#l = Parameter('l', values=.01)
+#l = Parameter('l', value=.01)
 
 #m = 1.555
 l = .01
 ml2= m * l**2   # m * l^2
 
-theta1_d = theta1_data.last()
-theta2_d = theta2_data.last()
-#theta2_d =    Fir(W_init='init_constant', W_init_params={'value': 1})(theta2_data.last())
+theta1_d = theta1_data
+theta2_d = theta2_data
+#theta2_d =    Fir(kernel=Parameter(value=[[1.0]]), bias=False)(theta2_data)
 #-
-thetadot1_d = thetadot1_data.last()
-#thetadot1_d = Fir(W_init='init_constant', W_init_params={'value': 1})(thetadot1_data.last())
+thetadot1_d = thetadot1_data
+#thetadot1_d = Fir(kernel=Parameter(value=[[1.0]]), bias=False)(thetadot1_data)
 #-
-thetadot2_d = thetadot2_data.last()
-#thetadot2_d = Fir(W_init='init_constant', W_init_params={'value': 1})(thetadot2_data.last())
+thetadot2_d = thetadot2_data
+#thetadot2_d = Fir(kernel=Parameter(value=[[1.0]]), bias=False)(thetadot2_data)
 #-
-#thetaddot1_d = thetaddot1_data.last()
-#thetaddot2_d = thetaddot2_data.last()
+#thetaddot1_d = thetaddot1_data
+#thetaddot2_d = thetaddot2_data
 
-T1_d = T1_data.last() * .055 #/ 200 # *200
-#T1_d = Fir(W_init='init_constant', W_init_params={'value': .055})(T1_data.last())
-T2_d = T2_data.last() * .064 #/ 200 # *200
-#T2_d = Fir(W_init='init_constant', W_init_params={'value': .055})(T2_data.last())
+T1_d = T1_data * .055 #/ 200 # *200
+#T1_d = Fir(kernel=Parameter(value=[[.055]]), bias=False)(T1_data)
+T2_d = T2_data * .064 #/ 200 # *200
+#T2_d = Fir(kernel=Parameter(value=[[.055]]), bias=False)(T2_data)
 
 
 thetaddot1 = (   (
@@ -78,75 +85,73 @@ thetaddot2 = ( (
 ) / (ml2 * (-115 + 18 * Cos(2 * theta2_d))))
 
 
-Cs0  = 0 * theta1_d # Parameter('Cs0', values=0)  
-Cs1  = 1# Parameter('Cs1', values=1)  
-Cs2  = 1# Parameter('Cs2', values=1)  
-Cs3  = 0# Parameter('Cs3', values=0)  
+Cs0  = 0 * theta1_d # Parameter('Cs0', value=0)
+Cs1  = 1# Parameter('Cs1', value=1)
+Cs2  = 1# Parameter('Cs2', value=1)
+Cs3  = 0# Parameter('Cs3', value=0)
 
 
-thetadot1_bef = Cs0 + ( Integrate(thetaddot1, int_name ="dtheta1_init", method="euler")) #trapezoidal
-thetadot2_bef =   Integrate(thetaddot2, int_name ="dtheta2_init", method="euler") # euler 
+# The velocities are integrated from the previous ones, and fed back as the velocities of the next step
+thetadot1_bef = thetadot1_data.feedback(Cs0 + ( IntegrateStep(method="euler", dt=dt)(thetadot1_data, thetaddot1))) #trapezoidal
+thetadot2_bef = thetadot2_data.feedback(IntegrateStep(method="euler", dt=dt)(thetadot2_data, thetaddot2)) # euler
 
-thetadot1_bef.closedLoop(thetadot1_data)
-thetadot2_bef.closedLoop(thetadot2_data)
-
-theta1_bef =   Integrate(thetadot1_bef, int_name ="theta1_init", method="euler") #trapezoidal
-theta2_bef =   Integrate(thetadot2_bef, int_name ="theta2_init", method="euler") # euler 
-
-theta1_bef.closedLoop(theta1_data)
-theta2_bef.closedLoop(theta2_data)
+# The angles are integrated from the previous ones with the new velocities, and fed back as well
+theta1_bef = theta1_data.feedback(IntegrateStep(method="euler", dt=dt)(theta1_data, thetadot1_bef)) #trapezoidal
+theta2_bef = theta2_data.feedback(IntegrateStep(method="euler", dt=dt)(theta2_data, thetadot2_bef)) # euler
 
 
-#K1 = Parameter('K1', values=1) 
+#K1 = Parameter('K1', value=1)
 #thetadot2_bef = K1 * thetadot2_bef1
 
 theta1 = Output('theta1', theta1_bef)
 theta2 = Output('theta2', theta2_bef)
 
-# Model container
-model = Modely(seed=0)
-
-model.addModel('theta1', theta1)
-model.addModel('theta2', theta2)
-
-
-# Objectives
-
-model.addMinimize('theta1-error', theta1_d, theta1, 'mse')
-model.addMinimize('theta2-error', theta2_d, theta2, 'mse')
-
-#  sample_time consistent with CSV 
-model.neuralizeModel(sample_time=0.02)
-
-#  Data loading (CSV in current folder) 
+# Model container: one step of the model, and its rollout
+model_step = Modely('reacher_angles', inputs=[T1_data, T2_data, theta1_data, theta2_data, thetadot1_data, thetadot2_data],
+                    outputs=[theta1, theta2])
+model = model_step.loop()
 
 
-data_struct =  ['step', 'T1_data','T2_data',('theta1_data', "theta1_init"), ('theta2_data', "theta2_init"),
- 'x_tip_data', 'y_tip_data', ('thetadot1_data',"dtheta1_init"), ('thetadot2_data',"dtheta2_init"),
+# Objectives: the angles at the end of each step against the ones measured at the next sample
+
+model.minimize('theta1-error', 'theta1', Input('theta1_target', seq=-1, tw=(0, 1)), 'mse')
+model.minimize('theta2-error', 'theta2', Input('theta2_target', seq=-1, tw=(0, 1)), 'mse')
+
+#  build the model (the time step dt is given to the integrators)
+model.build()
+
+#  Data loading (CSV in the folder of this script)
+
+
+data_struct =  ['step', 'T1_data','T2_data','theta1_data', 'theta2_data',
+ 'x_tip_data', 'y_tip_data', 'thetadot1_data', 'thetadot2_data',
   'thetaddot1_data', 'thetaddot2_data']
+# the targets read the columns of the angles
+target_struct = {'theta1_target': 'theta1_data', 'theta2_target': 'theta2_data'}
 
 
 
 
-
-data_folder = os.path.join(os.getcwd(), 'dataset', 'data')
+data_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'dataset', 'data')
 
 # Load the CSV file
-model.loadData(
-    name='reacher_data',
-    source=data_folder,
-    format=data_struct,
-    delimiter=';')
+reacher_data = pd.read_csv(
+    os.path.join(data_folder, 'reacher_data.csv'),
+    sep=';',
+    header=None,
+    names=data_struct)
 #skeeplines = 1
 
-# Training 
-train_params = {'num_of_epochs': 1, 'train_batch_size': 128, 'lr': 0.01}
-# model.trainModel(splits=[70, 20, 10], training_params=train_params, prediction_samples=20, step=18) 
-
-model.trainModel(dataset='reacher_data', splits=[70, 20, 10], training_params=train_params, prediction_samples=10, step=None) 
+# Training on rollouts of 10 steps, with the splits [70, 20, 10]
+train_params = {'epochs': 1, 'batch_size': 128, 'lr': 0.01}
+n_train, n_val = int(0.7 * len(reacher_data)), int(0.2 * len(reacher_data))
+# rollouts of 20 steps, one every 18 samples: DataLoader(..., seq_length=20, step=18)
+train_data = DataLoader(model, source=reacher_data[:n_train], format=target_struct, seq_length=10)
+val_data = DataLoader(model, source=reacher_data[n_train:n_train + n_val], format=target_struct, seq_length=10)
 # step 18:it restarts 18 steps later so faster
 
-model.neuralizeModel(sample_time=0.02) ########## check thissssssssss
+if train_params['epochs'] > 0:  # nnodely 2.0 trains at least one epoch: 0 skips the training
+    model.train(train_data, val_data=val_data, **train_params)
 
 
 ##########################
@@ -157,27 +162,24 @@ model.neuralizeModel(sample_time=0.02) ########## check thissssssssss
 ##########################
 
 import numpy as np
-import matplotlib
-matplotlib.use("TkAgg")   # oppure "QtAgg" se hai Qt installato
 import matplotlib.pyplot as plt
 
 
 # 1) Choose how many time-steps you want to see in the plot
 WINDOW = 2000  # or 500, 1000, etc.
 
-# 2) Take a window of samples from dataset (same "trick" as pendulum, but with bigger window)
-sample = model.getSamples(dataset='reacher_data', window=(WINDOW//1))
+# 2) Take a window of samples from dataset, rolled out as one sequence
+sample = DataLoader(model, source=reacher_data[:WINDOW], format=target_struct, seq_length="full").get_samples(1)
 
 # 3) Run model to get predictions on that window
-result = model(sample, sampled=True, prediction_samples=WINDOW)
-# result = model(sample, sampled=True, num_of_samples=WINDOW, prediction_samples=100)
+result = model(sample)
 
 # 4) Convert to numpy arrays and flatten
 
-y1_true = np.array(sample['theta1_data']).reshape(-1)
-y1_pred = np.array(result['theta1']).reshape(-1)
-y2_true = np.array(sample['theta2_data']).reshape(-1)
-y2_pred = np.array(result['theta2']).reshape(-1)
+y1_true = np.array(sample['theta1_target']).reshape(-1)
+y1_pred = result['theta1'].reshape(-1)
+y2_true = np.array(sample['theta2_target']).reshape(-1)
+y2_pred = result['theta2'].reshape(-1)
 
 # 5) Make sure all series have the same length
 N = min(len(y2_true), len(y2_pred), len(y1_pred), len(y1_true))
@@ -213,7 +215,6 @@ plt.title('theta1: true vs predicted')
 plt.grid(True)
 
 plt.show()
-
 
 
 

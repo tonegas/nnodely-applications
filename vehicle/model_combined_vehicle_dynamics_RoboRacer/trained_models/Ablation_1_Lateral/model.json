@@ -1,0 +1,225 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "lateral_dynamics",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "steer",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "vx",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "ax",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify3",
+        "centers": [
+          -0.3245462443934415,
+          3.604277037358039
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 0
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify2",
+        "centers": [
+          -0.2695776118175756,
+          -0.09745820562068902,
+          0.07466120057619757,
+          0.24678060677308417,
+          0.4189000129699707
+        ],
+        "function": [
+          "Triangular",
+          "Triangular",
+          "Triangular",
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 1
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify4",
+        "centers": [
+          -6.545853607889415,
+          5.759031814278202
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel5"
+      },
+      "preds": [
+        "node_0",
+        "node_1",
+        "node_2",
+        "node_3",
+        "node_4",
+        "node_5"
+      ],
+      "model": "LocalModel5",
+      "model_id": 0
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel5"
+      },
+      "preds": [
+        "node_6"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify1",
+        "centers": [
+          -0.3245462443934415,
+          3.604277037358039
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 296
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel206"
+      },
+      "preds": [
+        "node_7",
+        "node_8"
+      ],
+      "model": "LocalModel206",
+      "model_id": 1
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel206"
+      },
+      "preds": [
+        "node_9"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "yaw_rate_"
+      },
+      "preds": [
+        "node_10"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_1",
+    "node_0",
+    "node_2"
+  ],
+  "outputs": [
+    "node_11"
+  ]
+}

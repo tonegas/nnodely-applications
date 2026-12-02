@@ -1,67 +1,75 @@
-#dont remove this: 
+#dont remove this:
 # export PYTHONPATH="/Users/zahra/Documents/Mojtaba/Python_libs/nnodely:$PYTHONPATH"
 
 
 import sys
 import os
 sys.path.append(os.getcwd())
+
+# nnodely 2.0 runs on Keras 3: choose the backend before nnodely is imported ("jax" or "torch").
+os.environ.setdefault("KERAS_BACKEND", "jax")
+
+import pandas as pd
 from nnodely import *
 
-#  Neural model to estimate l1 and l2 
+set_seed(0)
 
-# Inputs from dataset
-theta1 = Input('theta1')
-theta2 = Input('theta2')
-x_tip  = Input('x_tip')
-y_tip  = Input('y_tip')
+#  Neural model to estimate l1 and l2
+
+# Inputs from dataset, one sample each
+theta1 = Input('theta1', tw=1)
+theta2 = Input('theta2', tw=1)
+x_tip  = Input('x_tip', tw=1)
+y_tip  = Input('y_tip', tw=1)
 
 l1 = Parameter('l1')
 l2 = Parameter('l2')
 
 
-x_out = Output('x_out',(l1 * Cos(theta1.last())) + (l2 * Cos(theta1.last() + theta2.last())))
-y_out = Output('y_out',(l1 * Sin(theta1.last())) + (l2 * Sin(theta1.last() + theta2.last())))
+x_out = Output('x_out',(l1 * Cos(theta1)) + (l2 * Cos(theta1 + theta2)))
+y_out = Output('y_out',(l1 * Sin(theta1)) + (l2 * Sin(theta1 + theta2)))
 
 
-#l1 = Parameter('l1',sw=1,dim=1)
+#l1 = Parameter('l1', dim=(1, 1))
 #l2 = Parameter('l2')
-#x_out = Output('x_out',(Fir(W=l1)(Cos(theta1.last()))) + (l2 * Cos(theta1.last() + theta2.last())))
-#y_out = Output('y_out',(Fir(W=l1)(Sin(theta1.last()))) + (l2 * Sin(theta1.last() + theta2.last())))
+#x_out = Output('x_out',(Fir(kernel=l1, bias=False)(Cos(theta1))) + (l2 * Cos(theta1 + theta2)))
+#y_out = Output('y_out',(Fir(kernel=l1, bias=False)(Sin(theta1))) + (l2 * Sin(theta1 + theta2)))
 
 
 # Model container
-model = Modely(seed=0)
-model.addModel('x_out', x_out)
-model.addModel('y_out', y_out)
+model = Modely('reacher_static', inputs=[theta1, theta2], outputs=[x_out, y_out])
 
 # Objectives
-model.addMinimize('x-error', x_tip.last(), x_out, 'mse')
-model.addMinimize('y-error', y_tip.last(), y_out, 'mse')
+model.minimize('x-error', x_out, x_tip, 'mse')
+model.minimize('y-error', y_out, y_tip, 'mse')
 
 
-#  sample_time consistent with CSV 
-model.neuralizeModel(sample_time=0.02)
+#  build the model (one sample of each input: no sample time is needed)
+model.build()
 
-#  Data loading (CSV in current folder) 
+#  Data loading (CSV in the folder of this script)
 
 #data_struct =  ['step', 'T1','T2','theta1', 'theta2', 'x_tip', 'y_tip']
 data_struct =  ['step', 'T1','T2','theta1', 'theta2', 'x_tip', 'y_tip',
                 'thetadot1', 'thetadot2', 'thetaddot1', 'thetaddot2']
 
-data_folder = os.path.join(os.getcwd(), 'dataset', 'data')
+data_folder = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'dataset', 'data')
 
 # Load the CSV file
-model.loadData(
-    name='reacher_data',
-    source=data_folder,
-    format=data_struct,
-    delimiter=';')
+reacher_data = pd.read_csv(
+    os.path.join(data_folder, 'reacher_data.csv'),
+    sep=';',
+    header=None,
+    names=data_struct)
 #skeeplines = 1
 
-# Training 
-train_params = {'num_of_epochs': 500, 'train_batch_size': 128, 'lr': 0.001}
-model.trainModel(splits=[70, 20, 10], training_params=train_params)
+# Split the samples in train, validation and test sets [70, 20, 10]
+n_train, n_val = int(0.7 * len(reacher_data)), int(0.2 * len(reacher_data))
+train_data = DataLoader(model, source=reacher_data[:n_train])
+val_data = DataLoader(model, source=reacher_data[n_train:n_train + n_val])
 
-model.neuralizeModel()
+# Training
+train_params = {'epochs': 500, 'batch_size': 128, 'lr': 0.001}
+model.train(train_data, val_data=val_data, **train_params)
 
-
+print(f"Estimated l1 = {l1.value} l2 = {l2.value}")

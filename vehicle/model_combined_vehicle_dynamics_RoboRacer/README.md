@@ -24,9 +24,9 @@ The software requirements are reported in the `requirements.txt` file in the roo
 
 ## Use
 
-- create a new virtual environment with Python 3.10, activate the environment and install the required packages by running the following command:
+- create a new virtual environment with Python 3.11 or later (required by nnodely 2.0), activate the environment and install the required packages by running the following command:
 ```bash
-conda create -n <env_name> python=3.10  # replace <env_name> with the desired name
+conda create -n <env_name> python=3.12  # replace <env_name> with the desired name
 conda activate <env_name>
 pip install -r requirements.txt
 ```

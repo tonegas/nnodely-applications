@@ -1,0 +1,1350 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "LocalModel4",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel4_input0",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          30,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 2
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_0",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 4
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir6",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_1"
+      ],
+      "layer": 5
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction7",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_1",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 7
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir8",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_4"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction9",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_1",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 9
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_2",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 10
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir10",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_7"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction11",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_2",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_8"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_3",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 13
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir12",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_10"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction13",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_3",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_11"
+      ],
+      "layer": 15
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_4",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 16
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir14",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_13"
+      ],
+      "layer": 17
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction15",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_4",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_14"
+      ],
+      "layer": 18
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_5",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 19
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir16",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_16"
+      ],
+      "layer": 20
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction17",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_5",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_17"
+      ],
+      "layer": 21
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_6",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 22
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir18",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_19"
+      ],
+      "layer": 23
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction19",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_6",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_20"
+      ],
+      "layer": 24
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir_7",
+        "value": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          30,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 25
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir20",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_22"
+      ],
+      "layer": 26
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction21",
+        "function": {
+          "module": "keras.layers",
+          "class_name": "Dropout",
+          "config": {
+            "name": "dropout_7",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "rate": 0.05,
+            "seed": null,
+            "noise_shape": null
+          },
+          "registered_name": null
+        }
+      },
+      "preds": [
+        "node_23"
+      ],
+      "layer": 27
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel4_inputs"
+      },
+      "preds": [
+        "node_3",
+        "node_6",
+        "node_9",
+        "node_12",
+        "node_15",
+        "node_18",
+        "node_21",
+        "node_24"
+      ],
+      "layer": 28
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel4_activation0",
+        "dim": [
+          8
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.localmodel._CellWeight",
+      "config": {
+        "name": "LocalModel4_weighted"
+      },
+      "preds": [
+        "node_25",
+        "node_26"
+      ],
+      "layer": 29
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.localmodel._CellSum",
+      "config": {
+        "name": "LocalModel4_sum"
+      },
+      "preds": [
+        "node_27"
+      ],
+      "layer": 30
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "LocalModel4"
+      },
+      "preds": [
+        "node_28"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_26"
+  ],
+  "outputs": [
+    "node_29"
+  ]
+}

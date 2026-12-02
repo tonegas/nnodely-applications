@@ -1,0 +1,182 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "neural_msd",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "x",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0,
+      "feedback": {
+        "update": "node_6",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "x_free_kernel",
+        "value": [
+          [
+            0.004978707060217857
+          ],
+          [
+            0.006948345340788364
+          ],
+          [
+            0.009697197005152702
+          ],
+          [
+            0.013533527962863445
+          ],
+          [
+            0.018887560814619064
+          ],
+          [
+            0.026359714567661285
+          ],
+          [
+            0.03678794577717781
+          ],
+          [
+            0.051341712474823
+          ],
+          [
+            0.07165312767028809
+          ],
+          [
+            0.10000000149011612
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 0
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "x_free",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_0",
+        "node_1"
+      ],
+      "layer": 1
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "F",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "x_force_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          10,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 2
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "x_force",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add1"
+      },
+      "preds": [
+        "node_2",
+        "node_5"
+      ],
+      "layer": 4
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "x_n"
+      },
+      "preds": [
+        "node_6"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_3"
+  ],
+  "outputs": [
+    "node_7"
+  ]
+}

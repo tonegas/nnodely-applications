@@ -1,0 +1,1118 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "acc",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant14",
+        "value": [
+          1.0
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 0
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mass",
+        "value": null,
+        "initializer": {
+          "module": "keras.initializers",
+          "class_name": "RandomUniform",
+          "config": {
+            "seed": null,
+            "minval": 0.0,
+            "maxval": 1.0
+          },
+          "registered_name": null
+        },
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide13"
+      },
+      "preds": [
+        "node_0",
+        "node_1"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "brake_pedal",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify6",
+        "centers": [
+          0.0,
+          0.1,
+          0.5,
+          1.0
+        ],
+        "function": [
+          "Triangular",
+          "Triangular",
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel7"
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "model": "LocalModel7",
+      "model_id": 0
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel7"
+      },
+      "preds": [
+        "node_5"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant16",
+        "value": [
+          0.22859999537467957
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 20
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide15"
+      },
+      "preds": [
+        "node_6",
+        "node_7"
+      ],
+      "layer": 21
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "motor_torque",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify1",
+        "centers": [
+          0.0,
+          139.3510860618455,
+          278.702172123691
+        ],
+        "function": [
+          "Triangular",
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_9"
+      ],
+      "layer": 22
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel2"
+      },
+      "preds": [
+        "node_9",
+        "node_10"
+      ],
+      "model": "LocalModel2",
+      "model_id": 1
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel2"
+      },
+      "preds": [
+        "node_11"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add12"
+      },
+      "preds": [
+        "node_6",
+        "node_12"
+      ],
+      "layer": 36
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide17"
+      },
+      "preds": [
+        "node_13",
+        "node_7"
+      ],
+      "layer": 37
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add18"
+      },
+      "preds": [
+        "node_8",
+        "node_14"
+      ],
+      "layer": 38
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Kd",
+        "value": null,
+        "initializer": {
+          "module": "keras.initializers",
+          "class_name": "RandomUniform",
+          "config": {
+            "seed": null,
+            "minval": 0.0,
+            "maxval": 1.0
+          },
+          "registered_name": null
+        },
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 39
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "speed",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 6
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant20",
+        "value": [
+          2.0
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 40
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.arithmetic.Power",
+      "config": {
+        "name": "Power19"
+      },
+      "preds": [
+        "node_17",
+        "node_18"
+      ],
+      "layer": 41
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply21"
+      },
+      "preds": [
+        "node_16",
+        "node_19"
+      ],
+      "layer": 42
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract22"
+      },
+      "preds": [
+        "node_15",
+        "node_20"
+      ],
+      "layer": 43
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Cv",
+        "value": null,
+        "initializer": {
+          "module": "keras.initializers",
+          "class_name": "RandomUniform",
+          "config": {
+            "seed": null,
+            "minval": 0.0,
+            "maxval": 1.0
+          },
+          "registered_name": null
+        },
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 44
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply23"
+      },
+      "preds": [
+        "node_22",
+        "node_17"
+      ],
+      "layer": 45
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract24"
+      },
+      "preds": [
+        "node_21",
+        "node_23"
+      ],
+      "layer": 46
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply25"
+      },
+      "preds": [
+        "node_2",
+        "node_24"
+      ],
+      "layer": 47
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Cr",
+        "value": null,
+        "initializer": {
+          "module": "keras.initializers",
+          "class_name": "RandomUniform",
+          "config": {
+            "seed": null,
+            "minval": 0.0,
+            "maxval": 1.0
+          },
+          "registered_name": null
+        },
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 48
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant27",
+        "value": [
+          9.8100004196167
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 49
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply26"
+      },
+      "preds": [
+        "node_26",
+        "node_27"
+      ],
+      "layer": 50
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract28"
+      },
+      "preds": [
+        "node_25",
+        "node_28"
+      ],
+      "layer": 51
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide29"
+      },
+      "preds": [
+        "node_18",
+        "node_1"
+      ],
+      "layer": 52
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant31",
+        "value": [
+          20.0
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 53
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply30"
+      },
+      "preds": [
+        "node_30",
+        "node_31"
+      ],
+      "layer": 54
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add32"
+      },
+      "preds": [
+        "node_0",
+        "node_32"
+      ],
+      "layer": 55
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide33"
+      },
+      "preds": [
+        "node_29",
+        "node_33"
+      ],
+      "layer": 56
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.arithmetic.Power",
+      "config": {
+        "name": "Power35"
+      },
+      "preds": [
+        "node_17",
+        "node_18"
+      ],
+      "layer": 57
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear34_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          1,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 58
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear34_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 59
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "Linear34",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_35",
+        "node_36",
+        "node_37"
+      ],
+      "layer": 60
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear36_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          1,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 61
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear36_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 62
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "Linear36",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_17",
+        "node_39",
+        "node_40"
+      ],
+      "layer": 63
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add47"
+      },
+      "preds": [
+        "node_38",
+        "node_41"
+      ],
+      "layer": 64
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter38",
+        "value": [
+          [
+            0.0004978706710971892,
+            0.0004978706710971892,
+            0.0004978706710971892,
+            0.0004978706710971892,
+            0.0004978706710971892
+          ],
+          [
+            0.0006948345107957721,
+            0.0006948345107957721,
+            0.0006948345107957721,
+            0.0006948345107957721,
+            0.0006948345107957721
+          ],
+          [
+            0.0009697196655906737,
+            0.0009697196655906737,
+            0.0009697196655906737,
+            0.0009697196655906737,
+            0.0009697196655906737
+          ],
+          [
+            0.0013533527962863445,
+            0.0013533527962863445,
+            0.0013533527962863445,
+            0.0013533527962863445,
+            0.0013533527962863445
+          ],
+          [
+            0.001888756058178842,
+            0.001888756058178842,
+            0.001888756058178842,
+            0.001888756058178842,
+            0.001888756058178842
+          ],
+          [
+            0.0026359714102,
+            0.0026359714102,
+            0.0026359714102,
+            0.0026359714102,
+            0.0026359714102
+          ],
+          [
+            0.0036787944845855236,
+            0.0036787944845855236,
+            0.0036787944845855236,
+            0.0036787944845855236,
+            0.0036787944845855236
+          ],
+          [
+            0.005134171340614557,
+            0.005134171340614557,
+            0.005134171340614557,
+            0.005134171340614557,
+            0.005134171340614557
+          ],
+          [
+            0.007165313232690096,
+            0.007165313232690096,
+            0.007165313232690096,
+            0.007165313232690096,
+            0.007165313232690096
+          ],
+          [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.009999999776482582,
+            0.009999999776482582,
+            0.009999999776482582
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          10,
+          5
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 65
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir39",
+        "kernel": true,
+        "bias": false,
+        "features": 5,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_3",
+        "node_43"
+      ],
+      "layer": 66
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.activations.ReLU",
+      "config": {
+        "name": "ReLU37",
+        "max_value": null,
+        "negative_slope": 0.0,
+        "threshold": 0.0
+      },
+      "preds": [
+        "node_44"
+      ],
+      "layer": 67
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.arithmetic.Negative",
+      "config": {
+        "name": "Negative40"
+      },
+      "preds": [
+        "node_45"
+      ],
+      "layer": 68
+    },
+    {
+      "id": "node_47",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh41"
+      },
+      "preds": [
+        "node_46"
+      ],
+      "layer": 69
+    },
+    {
+      "id": "node_48",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear42_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          5,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          5,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 70
+    },
+    {
+      "id": "node_49",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear42_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 71
+    },
+    {
+      "id": "node_50",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "Linear42",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_47",
+        "node_48",
+        "node_49"
+      ],
+      "layer": 72
+    },
+    {
+      "id": "node_51",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add48"
+      },
+      "preds": [
+        "node_42",
+        "node_50"
+      ],
+      "layer": 73
+    },
+    {
+      "id": "node_52",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter43",
+        "value": [
+          [
+            0.049787066876888275,
+            0.049787066876888275,
+            0.049787066876888275,
+            0.049787066876888275,
+            0.049787066876888275
+          ],
+          [
+            0.0694834515452385,
+            0.0694834515452385,
+            0.0694834515452385,
+            0.0694834515452385,
+            0.0694834515452385
+          ],
+          [
+            0.09697196632623672,
+            0.09697196632623672,
+            0.09697196632623672,
+            0.09697196632623672,
+            0.09697196632623672
+          ],
+          [
+            0.1353352814912796,
+            0.1353352814912796,
+            0.1353352814912796,
+            0.1353352814912796,
+            0.1353352814912796
+          ],
+          [
+            0.18887560069561005,
+            0.18887560069561005,
+            0.18887560069561005,
+            0.18887560069561005,
+            0.18887560069561005
+          ],
+          [
+            0.26359713077545166,
+            0.26359713077545166,
+            0.26359713077545166,
+            0.26359713077545166,
+            0.26359713077545166
+          ],
+          [
+            0.3678794503211975,
+            0.3678794503211975,
+            0.3678794503211975,
+            0.3678794503211975,
+            0.3678794503211975
+          ],
+          [
+            0.51341712474823,
+            0.51341712474823,
+            0.51341712474823,
+            0.51341712474823,
+            0.51341712474823
+          ],
+          [
+            0.7165313363075256,
+            0.7165313363075256,
+            0.7165313363075256,
+            0.7165313363075256,
+            0.7165313363075256
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          10,
+          5
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 74
+    },
+    {
+      "id": "node_53",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir44",
+        "kernel": true,
+        "bias": false,
+        "features": 5,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_9",
+        "node_52"
+      ],
+      "layer": 75
+    },
+    {
+      "id": "node_54",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh45"
+      },
+      "preds": [
+        "node_53"
+      ],
+      "layer": 76
+    },
+    {
+      "id": "node_55",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Linear46_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          5,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          5,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 77
+    },
+    {
+      "id": "node_56",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "Linear46",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_54",
+        "node_55"
+      ],
+      "layer": 78
+    },
+    {
+      "id": "node_57",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add49"
+      },
+      "preds": [
+        "node_51",
+        "node_56"
+      ],
+      "layer": 79
+    },
+    {
+      "id": "node_58",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add50"
+      },
+      "preds": [
+        "node_34",
+        "node_57"
+      ],
+      "layer": 80
+    },
+    {
+      "id": "node_59",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide51"
+      },
+      "preds": [
+        "node_58",
+        "node_18"
+      ],
+      "layer": 81
+    },
+    {
+      "id": "node_60",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "acceleration"
+      },
+      "preds": [
+        "node_59"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_17",
+    "node_3",
+    "node_9"
+  ],
+  "outputs": [
+    "node_60"
+  ]
+}

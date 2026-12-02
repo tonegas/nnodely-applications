@@ -1,0 +1,395 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "dynamics_closed_loop",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "delta",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "vel",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "acc",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          1
+        ]
+      },
+      "preds": [],
+      "input": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.partitions.TimeRange",
+      "config": {
+        "name": "TimeRange35",
+        "start": 0,
+        "end": 20
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 0
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify39",
+        "centers": [
+          -0.3245462443934415,
+          3.604277037358039
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 1
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify38",
+        "centers": [
+          -0.2695776118175756,
+          -0.09745820562068902,
+          0.07466120057619757,
+          0.24678060677308417,
+          0.4189000129699707
+        ],
+        "function": [
+          "Triangular",
+          "Triangular",
+          "Triangular",
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify40",
+        "centers": [
+          -4.772998923371973,
+          5.759031814278202
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel41"
+      },
+      "preds": [
+        "node_0",
+        "node_1",
+        "node_3",
+        "node_4",
+        "node_5",
+        "node_6"
+      ],
+      "model": "LocalModel41",
+      "model_id": 0
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel41"
+      },
+      "preds": [
+        "node_7"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify36",
+        "centers": [
+          -0.3245462443934415,
+          3.604277037358039
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 297
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify37",
+        "centers": [
+          -4.772998923371973,
+          5.759031814278202
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 298
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel242"
+      },
+      "preds": [
+        "node_8",
+        "node_9",
+        "node_10"
+      ],
+      "model": "LocalModel242",
+      "model_id": 1
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel242"
+      },
+      "preds": [
+        "node_11"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "yaw_rate_"
+      },
+      "preds": [
+        "node_12"
+      ]
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.partitions.TimeSelect",
+      "config": {
+        "name": "TimeSelect247",
+        "idx": -1,
+        "keep_tw": true
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 316
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply248"
+      },
+      "preds": [
+        "node_12",
+        "node_14"
+      ],
+      "layer": 317
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "accy_computed"
+      },
+      "preds": [
+        "node_15"
+      ]
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "crt",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          15,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 12
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "accy",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          15,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 13
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.partitions.TimeRange",
+      "config": {
+        "name": "TimeRange279",
+        "start": 0,
+        "end": 14
+      },
+      "preds": [
+        "node_18"
+      ],
+      "layer": 318
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.partitions.TimeConcatenate",
+      "config": {
+        "name": "TimeConcatenate278"
+      },
+      "preds": [
+        "node_19",
+        "node_16"
+      ],
+      "layer": 319
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "acc"
+      },
+      "preds": [
+        "node_17",
+        "node_1",
+        "node_20",
+        "node_0"
+      ],
+      "model": "acc",
+      "model_id": 4
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "acceleration"
+      },
+      "preds": [
+        "node_21"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "acceleration"
+      },
+      "preds": [
+        "node_22"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_17",
+    "node_1",
+    "node_2",
+    "node_18",
+    "node_0"
+  ],
+  "outputs": [
+    "node_13",
+    "node_16",
+    "node_23"
+  ]
+}

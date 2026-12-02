@@ -1,0 +1,220 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "lateral_dynamics",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "steer",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "vx",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "Fuzzify1",
+        "centers": [
+          -0.3245462443934415,
+          3.604277037358039
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_1"
+      ],
+      "layer": 0
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "LocalModel2"
+      },
+      "preds": [
+        "node_0",
+        "node_2"
+      ],
+      "model": "LocalModel2",
+      "model_id": 0
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "LocalModel2"
+      },
+      "preds": [
+        "node_3"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant11",
+        "value": [
+          1.0
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 8
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "A",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 9
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant8",
+        "value": [
+          2.0
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 10
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.arithmetic.Power",
+      "config": {
+        "name": "Power7"
+      },
+      "preds": [
+        "node_1",
+        "node_7"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply9"
+      },
+      "preds": [
+        "node_6",
+        "node_8"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add10"
+      },
+      "preds": [
+        "node_5",
+        "node_9"
+      ],
+      "layer": 13
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.arithmetic.Divide",
+      "config": {
+        "name": "Divide12"
+      },
+      "preds": [
+        "node_1",
+        "node_10"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply13"
+      },
+      "preds": [
+        "node_4",
+        "node_11"
+      ],
+      "layer": 15
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "yaw_rate_"
+      },
+      "preds": [
+        "node_12"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_1",
+    "node_0"
+  ],
+  "outputs": [
+    "node_13"
+  ]
+}

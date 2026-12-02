@@ -24,11 +24,14 @@ import glob
 plt.rc('text', usetex=True)
 plt.rc('font', family='serif', size=18)
 
-# import the nnodely library
+# import the nnodely library (nnodely 2.0 runs on Keras 3: the backend is chosen before nnodely is imported)
+os.environ.setdefault("KERAS_BACKEND", "jax")
 from nnodely import *
+import keras  # imported after nnodely, which keeps the computation on the CPU
 
 # set a random seed for reproducibility
 random_seed = 10
+set_seed(random_seed)
 
 # ----------------------------------------------------------
 # load the trained models
@@ -37,29 +40,23 @@ random_seed = 10
 # directory in which the trained neural models are saved
 trained_models_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trained_models')
 
-# create the models with the nnodely library
-MS_NN_dry_road  = nnodely(visualizer=MPLVisualizer(), seed=random_seed, workspace=os.path.join(trained_models_dir, 'dry_road'))
-MS_NN_wet_road  = nnodely(visualizer=MPLVisualizer(), seed=random_seed, workspace=os.path.join(trained_models_dir, 'wet_road'))
-MS_NN_snow_road = nnodely(visualizer=MPLVisualizer(), seed=random_seed, workspace=os.path.join(trained_models_dir, 'snow_road'))
-MS_NN_ice_road  = nnodely(visualizer=MPLVisualizer(), seed=random_seed, workspace=os.path.join(trained_models_dir, 'ice_road'))
+# load the trained models, saved by train_MS_NN.py in the folder 'net' of each road condition
+MS_NN_dry_road  = Modely.load(os.path.join(trained_models_dir, 'dry_road', 'net'))
+MS_NN_wet_road  = Modely.load(os.path.join(trained_models_dir, 'wet_road', 'net'))
+MS_NN_snow_road = Modely.load(os.path.join(trained_models_dir, 'snow_road', 'net'))
+MS_NN_ice_road  = Modely.load(os.path.join(trained_models_dir, 'ice_road', 'net'))
 
-# load the parameters of the trained model from the corresponding JSON files
-MS_NN_dry_road.loadModel()
-MS_NN_wet_road.loadModel()
-MS_NN_snow_road.loadModel()
-MS_NN_ice_road.loadModel()
+# the objectives are not saved with the models: declare the one of the training again,
+# so that the test data hold the recorded longitudinal acceleration too
+for MS_NN in (MS_NN_dry_road, MS_NN_wet_road, MS_NN_snow_road, MS_NN_ice_road):
+  MS_NN.minimize('acc_error', 'acceleration', Input('acc', tw=1), loss='mse')
+  MS_NN.build()
 
 # hyperparameters:
-# sampling time for the input windows (this sampling time can be different from the one of the dataset: an interpolation will be automatically performed)
+# sampling time of the dataset: the input windows are counted in samples
 sample_time = 0.05  # [s]
 # number of samples in the input windows (for the past engine torque/brake pedal values, up to current time step)
 n = 10   
-
-# neuralize the models
-MS_NN_dry_road.neuralizeModel(sample_time)
-MS_NN_wet_road.neuralizeModel(sample_time)
-MS_NN_snow_road.neuralizeModel(sample_time)
-MS_NN_ice_road.neuralizeModel(sample_time)
 
 # ----------------------------------------------------------
 # load the test dataset
@@ -70,11 +67,11 @@ test_set_folder_name = 'data_test'
 test_set_folder      = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datasets', test_set_folder_name)
 
 # structure of the data in the dataset
-data_struct = ['time','brake_pedal','','speed','acc','','','','','motor_torque']
-MS_NN_dry_road.loadData(name=test_set_folder_name,  source=test_set_folder, format=data_struct, skiplines=1)
-MS_NN_wet_road.loadData(name=test_set_folder_name,  source=test_set_folder, format=data_struct, skiplines=1)
-MS_NN_snow_road.loadData(name=test_set_folder_name, source=test_set_folder, format=data_struct, skiplines=1)
-MS_NN_ice_road.loadData(name=test_set_folder_name,  source=test_set_folder, format=data_struct, skiplines=1)
+data_struct = {'brake_pedal': 1, 'speed': 3, 'acc': 4, 'motor_torque': 9}
+test_set_dry  = DataLoader(MS_NN_dry_road,  source=test_set_folder, format=data_struct)
+test_set_wet  = DataLoader(MS_NN_wet_road,  source=test_set_folder, format=data_struct)
+test_set_snow = DataLoader(MS_NN_snow_road, source=test_set_folder, format=data_struct)
+test_set_ice  = DataLoader(MS_NN_ice_road,  source=test_set_folder, format=data_struct)
 
 # find all the csv files in the root
 csv_files_path = os.path.join(test_set_folder, '*.csv')
@@ -108,33 +105,33 @@ time = np.arange(0, num_el * sample_time, sample_time)[:num_el]
 # ----------------------------------------------------------
 
 # dry road
-sample_test_set_dry = MS_NN_dry_road.getSamples(test_set_folder_name, index=0, window=num_el)
-out_nn_test_set_dry = MS_NN_dry_road(sample_test_set_dry, sampled=True)
-out_nn_test_set_extract_dry = out_nn_test_set_dry['acceleration']
+sample_test_set_dry = test_set_dry.get_samples(num_el, start=0)
+out_nn_test_set_dry = MS_NN_dry_road(sample_test_set_dry)
+out_nn_test_set_extract_dry = keras.ops.convert_to_numpy(out_nn_test_set_dry['acceleration']).reshape(-1)
 samples_test_set_extract_dry = np.zeros((len(sample_test_set_dry['acc']),1))
 for i in range(0,len(samples_test_set_extract_dry)):
   samples_test_set_extract_dry[i] = sample_test_set_dry['acc'][i]
 
 # wet road
-sample_test_set_wet = MS_NN_wet_road.getSamples(test_set_folder_name, index=0, window=num_el)
-out_nn_test_set_wet = MS_NN_wet_road(sample_test_set_wet, sampled=True)
-out_nn_test_set_extract_wet = out_nn_test_set_wet['acceleration']
+sample_test_set_wet = test_set_wet.get_samples(num_el, start=0)
+out_nn_test_set_wet = MS_NN_wet_road(sample_test_set_wet)
+out_nn_test_set_extract_wet = keras.ops.convert_to_numpy(out_nn_test_set_wet['acceleration']).reshape(-1)
 samples_test_set_extract_wet = np.zeros((len(sample_test_set_wet['acc']),1))
 for i in range(0,len(samples_test_set_extract_wet)):
   samples_test_set_extract_wet[i] = sample_test_set_wet['acc'][i]
 
 # snowy road
-sample_test_set_snow = MS_NN_snow_road.getSamples(test_set_folder_name, index=0, window=num_el)
-out_nn_test_set_snow = MS_NN_snow_road(sample_test_set_snow, sampled=True)
-out_nn_test_set_extract_snow = out_nn_test_set_snow['acceleration']
+sample_test_set_snow = test_set_snow.get_samples(num_el, start=0)
+out_nn_test_set_snow = MS_NN_snow_road(sample_test_set_snow)
+out_nn_test_set_extract_snow = keras.ops.convert_to_numpy(out_nn_test_set_snow['acceleration']).reshape(-1)
 samples_test_set_extract_snow = np.zeros((len(sample_test_set_snow['acc']),1))
 for i in range(0,len(samples_test_set_extract_snow)):
   samples_test_set_extract_snow[i] = sample_test_set_snow['acc'][i]
 
 # icy road
-sample_test_set_ice = MS_NN_ice_road.getSamples(test_set_folder_name, index=0, window=num_el)
-out_nn_test_set_ice = MS_NN_ice_road(sample_test_set_ice, sampled=True)
-out_nn_test_set_extract_ice = out_nn_test_set_ice['acceleration']
+sample_test_set_ice = test_set_ice.get_samples(num_el, start=0)
+out_nn_test_set_ice = MS_NN_ice_road(sample_test_set_ice)
+out_nn_test_set_extract_ice = keras.ops.convert_to_numpy(out_nn_test_set_ice['acceleration']).reshape(-1)
 samples_test_set_extract_ice = np.zeros((len(sample_test_set_ice['acc']),1))
 for i in range(0,len(samples_test_set_extract_ice)):
   samples_test_set_extract_ice[i] = sample_test_set_ice['acc'][i]

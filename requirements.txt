@@ -1,4 +1,4 @@
-nnodely==1.5.4
+nnodely[jax,torch]==2.0.0
 scipy
 mpld3
 ipykernel==6.29.5

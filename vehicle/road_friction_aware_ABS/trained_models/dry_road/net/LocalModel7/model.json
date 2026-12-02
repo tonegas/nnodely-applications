@@ -1,0 +1,312 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "LocalModel7",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel7_input0",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel7_inputs"
+      },
+      "preds": [
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0"
+      ],
+      "layer": 4
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel7_activation0",
+        "dim": [
+          4
+        ],
+        "seq": [],
+        "tw": [
+          10,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.localmodel._CellWeight",
+      "config": {
+        "name": "LocalModel7_weighted"
+      },
+      "preds": [
+        "node_1",
+        "node_2"
+      ],
+      "layer": 5
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel7_cell0",
+        "idx": 0
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir8_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          10,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 7
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir8",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_4",
+        "node_5"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel7_cell1",
+        "idx": 1
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 9
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir9_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          10,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 10
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir9",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_7",
+        "node_8"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel7_cell2",
+        "idx": 2
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir10_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          10,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 13
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir10",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_10",
+        "node_11"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel7_cell3",
+        "idx": 3
+      },
+      "preds": [
+        "node_3"
+      ],
+      "layer": 15
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Fir11_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          10,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          10,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 16
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir11",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_13",
+        "node_14"
+      ],
+      "layer": 17
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel7_outputs"
+      },
+      "preds": [
+        "node_6",
+        "node_9",
+        "node_12",
+        "node_15"
+      ],
+      "layer": 18
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.localmodel._CellSum",
+      "config": {
+        "name": "LocalModel7_sum"
+      },
+      "preds": [
+        "node_16"
+      ],
+      "layer": 19
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "LocalModel7"
+      },
+      "preds": [
+        "node_17"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_2"
+  ],
+  "outputs": [
+    "node_18"
+  ]
+}

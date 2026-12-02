@@ -1,0 +1,4272 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "LocalModel41",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_input1",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 4
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 5
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_input0",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 4
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "steer_center_0",
+        "value": [
+          -0.26957762241363525
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 6
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract42"
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "layer": 7
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply43"
+      },
+      "preds": [
+        "node_2",
+        "node_5"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add44"
+      },
+      "preds": [
+        "node_1",
+        "node_6"
+      ],
+      "layer": 9
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 10
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "vx_center_0",
+        "value": [
+          -0.3245462477207184
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 11
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract45"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply46"
+      },
+      "preds": [
+        "node_8",
+        "node_10"
+      ],
+      "layer": 13
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add47"
+      },
+      "preds": [
+        "node_7",
+        "node_11"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 15
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_input2",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 5
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "ax_center_0",
+        "value": [
+          -4.772998809814453
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 16
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract48"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 17
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply49"
+      },
+      "preds": [
+        "node_13",
+        "node_16"
+      ],
+      "layer": 18
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add50"
+      },
+      "preds": [
+        "node_12",
+        "node_17"
+      ],
+      "layer": 19
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply51"
+      },
+      "preds": [
+        "node_0",
+        "node_18"
+      ],
+      "layer": 20
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 21
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 22
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract52"
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "layer": 23
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply53"
+      },
+      "preds": [
+        "node_21",
+        "node_22"
+      ],
+      "layer": 24
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add54"
+      },
+      "preds": [
+        "node_20",
+        "node_23"
+      ],
+      "layer": 25
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 26
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract55"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 27
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply56"
+      },
+      "preds": [
+        "node_25",
+        "node_26"
+      ],
+      "layer": 28
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add57"
+      },
+      "preds": [
+        "node_24",
+        "node_27"
+      ],
+      "layer": 29
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 30
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "ax_center_1",
+        "value": [
+          5.759031772613525
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 31
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract58"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 32
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply59"
+      },
+      "preds": [
+        "node_29",
+        "node_31"
+      ],
+      "layer": 33
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add60"
+      },
+      "preds": [
+        "node_28",
+        "node_32"
+      ],
+      "layer": 34
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply61"
+      },
+      "preds": [
+        "node_0",
+        "node_33"
+      ],
+      "layer": 35
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 36
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 37
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "steer_center_1",
+        "value": [
+          -0.09745820611715317
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 38
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract62"
+      },
+      "preds": [
+        "node_3",
+        "node_37"
+      ],
+      "layer": 39
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply63"
+      },
+      "preds": [
+        "node_36",
+        "node_38"
+      ],
+      "layer": 40
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add64"
+      },
+      "preds": [
+        "node_35",
+        "node_39"
+      ],
+      "layer": 41
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 42
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract65"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 43
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply66"
+      },
+      "preds": [
+        "node_41",
+        "node_42"
+      ],
+      "layer": 44
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add67"
+      },
+      "preds": [
+        "node_40",
+        "node_43"
+      ],
+      "layer": 45
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 46
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract68"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 47
+    },
+    {
+      "id": "node_47",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply69"
+      },
+      "preds": [
+        "node_45",
+        "node_46"
+      ],
+      "layer": 48
+    },
+    {
+      "id": "node_48",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add70"
+      },
+      "preds": [
+        "node_44",
+        "node_47"
+      ],
+      "layer": 49
+    },
+    {
+      "id": "node_49",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply71"
+      },
+      "preds": [
+        "node_0",
+        "node_48"
+      ],
+      "layer": 50
+    },
+    {
+      "id": "node_50",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 51
+    },
+    {
+      "id": "node_51",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 52
+    },
+    {
+      "id": "node_52",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract72"
+      },
+      "preds": [
+        "node_3",
+        "node_37"
+      ],
+      "layer": 53
+    },
+    {
+      "id": "node_53",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply73"
+      },
+      "preds": [
+        "node_51",
+        "node_52"
+      ],
+      "layer": 54
+    },
+    {
+      "id": "node_54",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add74"
+      },
+      "preds": [
+        "node_50",
+        "node_53"
+      ],
+      "layer": 55
+    },
+    {
+      "id": "node_55",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 56
+    },
+    {
+      "id": "node_56",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract75"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 57
+    },
+    {
+      "id": "node_57",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply76"
+      },
+      "preds": [
+        "node_55",
+        "node_56"
+      ],
+      "layer": 58
+    },
+    {
+      "id": "node_58",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add77"
+      },
+      "preds": [
+        "node_54",
+        "node_57"
+      ],
+      "layer": 59
+    },
+    {
+      "id": "node_59",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 60
+    },
+    {
+      "id": "node_60",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract78"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 61
+    },
+    {
+      "id": "node_61",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply79"
+      },
+      "preds": [
+        "node_59",
+        "node_60"
+      ],
+      "layer": 62
+    },
+    {
+      "id": "node_62",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add80"
+      },
+      "preds": [
+        "node_58",
+        "node_61"
+      ],
+      "layer": 63
+    },
+    {
+      "id": "node_63",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply81"
+      },
+      "preds": [
+        "node_0",
+        "node_62"
+      ],
+      "layer": 64
+    },
+    {
+      "id": "node_64",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 65
+    },
+    {
+      "id": "node_65",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 66
+    },
+    {
+      "id": "node_66",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "steer_center_2",
+        "value": [
+          0.07466120272874832
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 67
+    },
+    {
+      "id": "node_67",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract82"
+      },
+      "preds": [
+        "node_3",
+        "node_66"
+      ],
+      "layer": 68
+    },
+    {
+      "id": "node_68",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply83"
+      },
+      "preds": [
+        "node_65",
+        "node_67"
+      ],
+      "layer": 69
+    },
+    {
+      "id": "node_69",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add84"
+      },
+      "preds": [
+        "node_64",
+        "node_68"
+      ],
+      "layer": 70
+    },
+    {
+      "id": "node_70",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 71
+    },
+    {
+      "id": "node_71",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract85"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 72
+    },
+    {
+      "id": "node_72",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply86"
+      },
+      "preds": [
+        "node_70",
+        "node_71"
+      ],
+      "layer": 73
+    },
+    {
+      "id": "node_73",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add87"
+      },
+      "preds": [
+        "node_69",
+        "node_72"
+      ],
+      "layer": 74
+    },
+    {
+      "id": "node_74",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 75
+    },
+    {
+      "id": "node_75",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract88"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 76
+    },
+    {
+      "id": "node_76",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply89"
+      },
+      "preds": [
+        "node_74",
+        "node_75"
+      ],
+      "layer": 77
+    },
+    {
+      "id": "node_77",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add90"
+      },
+      "preds": [
+        "node_73",
+        "node_76"
+      ],
+      "layer": 78
+    },
+    {
+      "id": "node_78",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply91"
+      },
+      "preds": [
+        "node_0",
+        "node_77"
+      ],
+      "layer": 79
+    },
+    {
+      "id": "node_79",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 80
+    },
+    {
+      "id": "node_80",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 81
+    },
+    {
+      "id": "node_81",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract92"
+      },
+      "preds": [
+        "node_3",
+        "node_66"
+      ],
+      "layer": 82
+    },
+    {
+      "id": "node_82",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply93"
+      },
+      "preds": [
+        "node_80",
+        "node_81"
+      ],
+      "layer": 83
+    },
+    {
+      "id": "node_83",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add94"
+      },
+      "preds": [
+        "node_79",
+        "node_82"
+      ],
+      "layer": 84
+    },
+    {
+      "id": "node_84",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 85
+    },
+    {
+      "id": "node_85",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract95"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 86
+    },
+    {
+      "id": "node_86",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply96"
+      },
+      "preds": [
+        "node_84",
+        "node_85"
+      ],
+      "layer": 87
+    },
+    {
+      "id": "node_87",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add97"
+      },
+      "preds": [
+        "node_83",
+        "node_86"
+      ],
+      "layer": 88
+    },
+    {
+      "id": "node_88",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 89
+    },
+    {
+      "id": "node_89",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract98"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 90
+    },
+    {
+      "id": "node_90",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply99"
+      },
+      "preds": [
+        "node_88",
+        "node_89"
+      ],
+      "layer": 91
+    },
+    {
+      "id": "node_91",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add100"
+      },
+      "preds": [
+        "node_87",
+        "node_90"
+      ],
+      "layer": 92
+    },
+    {
+      "id": "node_92",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply101"
+      },
+      "preds": [
+        "node_0",
+        "node_91"
+      ],
+      "layer": 93
+    },
+    {
+      "id": "node_93",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 94
+    },
+    {
+      "id": "node_94",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 95
+    },
+    {
+      "id": "node_95",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "steer_center_3",
+        "value": [
+          0.2467806041240692
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 96
+    },
+    {
+      "id": "node_96",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract102"
+      },
+      "preds": [
+        "node_3",
+        "node_95"
+      ],
+      "layer": 97
+    },
+    {
+      "id": "node_97",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply103"
+      },
+      "preds": [
+        "node_94",
+        "node_96"
+      ],
+      "layer": 98
+    },
+    {
+      "id": "node_98",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add104"
+      },
+      "preds": [
+        "node_93",
+        "node_97"
+      ],
+      "layer": 99
+    },
+    {
+      "id": "node_99",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 100
+    },
+    {
+      "id": "node_100",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract105"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 101
+    },
+    {
+      "id": "node_101",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply106"
+      },
+      "preds": [
+        "node_99",
+        "node_100"
+      ],
+      "layer": 102
+    },
+    {
+      "id": "node_102",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add107"
+      },
+      "preds": [
+        "node_98",
+        "node_101"
+      ],
+      "layer": 103
+    },
+    {
+      "id": "node_103",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 104
+    },
+    {
+      "id": "node_104",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract108"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 105
+    },
+    {
+      "id": "node_105",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply109"
+      },
+      "preds": [
+        "node_103",
+        "node_104"
+      ],
+      "layer": 106
+    },
+    {
+      "id": "node_106",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add110"
+      },
+      "preds": [
+        "node_102",
+        "node_105"
+      ],
+      "layer": 107
+    },
+    {
+      "id": "node_107",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply111"
+      },
+      "preds": [
+        "node_0",
+        "node_106"
+      ],
+      "layer": 108
+    },
+    {
+      "id": "node_108",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 109
+    },
+    {
+      "id": "node_109",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 110
+    },
+    {
+      "id": "node_110",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract112"
+      },
+      "preds": [
+        "node_3",
+        "node_95"
+      ],
+      "layer": 111
+    },
+    {
+      "id": "node_111",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply113"
+      },
+      "preds": [
+        "node_109",
+        "node_110"
+      ],
+      "layer": 112
+    },
+    {
+      "id": "node_112",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add114"
+      },
+      "preds": [
+        "node_108",
+        "node_111"
+      ],
+      "layer": 113
+    },
+    {
+      "id": "node_113",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 114
+    },
+    {
+      "id": "node_114",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract115"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 115
+    },
+    {
+      "id": "node_115",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply116"
+      },
+      "preds": [
+        "node_113",
+        "node_114"
+      ],
+      "layer": 116
+    },
+    {
+      "id": "node_116",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add117"
+      },
+      "preds": [
+        "node_112",
+        "node_115"
+      ],
+      "layer": 117
+    },
+    {
+      "id": "node_117",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 118
+    },
+    {
+      "id": "node_118",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract118"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 119
+    },
+    {
+      "id": "node_119",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply119"
+      },
+      "preds": [
+        "node_117",
+        "node_118"
+      ],
+      "layer": 120
+    },
+    {
+      "id": "node_120",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add120"
+      },
+      "preds": [
+        "node_116",
+        "node_119"
+      ],
+      "layer": 121
+    },
+    {
+      "id": "node_121",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply121"
+      },
+      "preds": [
+        "node_0",
+        "node_120"
+      ],
+      "layer": 122
+    },
+    {
+      "id": "node_122",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 123
+    },
+    {
+      "id": "node_123",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 124
+    },
+    {
+      "id": "node_124",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "steer_center_4",
+        "value": [
+          0.4189000129699707
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 125
+    },
+    {
+      "id": "node_125",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract122"
+      },
+      "preds": [
+        "node_3",
+        "node_124"
+      ],
+      "layer": 126
+    },
+    {
+      "id": "node_126",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply123"
+      },
+      "preds": [
+        "node_123",
+        "node_125"
+      ],
+      "layer": 127
+    },
+    {
+      "id": "node_127",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add124"
+      },
+      "preds": [
+        "node_122",
+        "node_126"
+      ],
+      "layer": 128
+    },
+    {
+      "id": "node_128",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 129
+    },
+    {
+      "id": "node_129",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract125"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 130
+    },
+    {
+      "id": "node_130",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply126"
+      },
+      "preds": [
+        "node_128",
+        "node_129"
+      ],
+      "layer": 131
+    },
+    {
+      "id": "node_131",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add127"
+      },
+      "preds": [
+        "node_127",
+        "node_130"
+      ],
+      "layer": 132
+    },
+    {
+      "id": "node_132",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 133
+    },
+    {
+      "id": "node_133",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract128"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 134
+    },
+    {
+      "id": "node_134",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply129"
+      },
+      "preds": [
+        "node_132",
+        "node_133"
+      ],
+      "layer": 135
+    },
+    {
+      "id": "node_135",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add130"
+      },
+      "preds": [
+        "node_131",
+        "node_134"
+      ],
+      "layer": 136
+    },
+    {
+      "id": "node_136",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply131"
+      },
+      "preds": [
+        "node_0",
+        "node_135"
+      ],
+      "layer": 137
+    },
+    {
+      "id": "node_137",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_0_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 138
+    },
+    {
+      "id": "node_138",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_0_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 139
+    },
+    {
+      "id": "node_139",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract132"
+      },
+      "preds": [
+        "node_3",
+        "node_124"
+      ],
+      "layer": 140
+    },
+    {
+      "id": "node_140",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply133"
+      },
+      "preds": [
+        "node_138",
+        "node_139"
+      ],
+      "layer": 141
+    },
+    {
+      "id": "node_141",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add134"
+      },
+      "preds": [
+        "node_137",
+        "node_140"
+      ],
+      "layer": 142
+    },
+    {
+      "id": "node_142",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_0_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 143
+    },
+    {
+      "id": "node_143",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract135"
+      },
+      "preds": [
+        "node_0",
+        "node_9"
+      ],
+      "layer": 144
+    },
+    {
+      "id": "node_144",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply136"
+      },
+      "preds": [
+        "node_142",
+        "node_143"
+      ],
+      "layer": 145
+    },
+    {
+      "id": "node_145",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add137"
+      },
+      "preds": [
+        "node_141",
+        "node_144"
+      ],
+      "layer": 146
+    },
+    {
+      "id": "node_146",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_0_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 147
+    },
+    {
+      "id": "node_147",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract138"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 148
+    },
+    {
+      "id": "node_148",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply139"
+      },
+      "preds": [
+        "node_146",
+        "node_147"
+      ],
+      "layer": 149
+    },
+    {
+      "id": "node_149",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add140"
+      },
+      "preds": [
+        "node_145",
+        "node_148"
+      ],
+      "layer": 150
+    },
+    {
+      "id": "node_150",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply141"
+      },
+      "preds": [
+        "node_0",
+        "node_149"
+      ],
+      "layer": 151
+    },
+    {
+      "id": "node_151",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 152
+    },
+    {
+      "id": "node_152",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 153
+    },
+    {
+      "id": "node_153",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract142"
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "layer": 154
+    },
+    {
+      "id": "node_154",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply143"
+      },
+      "preds": [
+        "node_152",
+        "node_153"
+      ],
+      "layer": 155
+    },
+    {
+      "id": "node_155",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add144"
+      },
+      "preds": [
+        "node_151",
+        "node_154"
+      ],
+      "layer": 156
+    },
+    {
+      "id": "node_156",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 157
+    },
+    {
+      "id": "node_157",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "vx_center_1",
+        "value": [
+          3.6042771339416504
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 158
+    },
+    {
+      "id": "node_158",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract145"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 159
+    },
+    {
+      "id": "node_159",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply146"
+      },
+      "preds": [
+        "node_156",
+        "node_158"
+      ],
+      "layer": 160
+    },
+    {
+      "id": "node_160",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add147"
+      },
+      "preds": [
+        "node_155",
+        "node_159"
+      ],
+      "layer": 161
+    },
+    {
+      "id": "node_161",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_0_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 162
+    },
+    {
+      "id": "node_162",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract148"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 163
+    },
+    {
+      "id": "node_163",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply149"
+      },
+      "preds": [
+        "node_161",
+        "node_162"
+      ],
+      "layer": 164
+    },
+    {
+      "id": "node_164",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add150"
+      },
+      "preds": [
+        "node_160",
+        "node_163"
+      ],
+      "layer": 165
+    },
+    {
+      "id": "node_165",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply151"
+      },
+      "preds": [
+        "node_0",
+        "node_164"
+      ],
+      "layer": 166
+    },
+    {
+      "id": "node_166",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 167
+    },
+    {
+      "id": "node_167",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 168
+    },
+    {
+      "id": "node_168",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract152"
+      },
+      "preds": [
+        "node_3",
+        "node_4"
+      ],
+      "layer": 169
+    },
+    {
+      "id": "node_169",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply153"
+      },
+      "preds": [
+        "node_167",
+        "node_168"
+      ],
+      "layer": 170
+    },
+    {
+      "id": "node_170",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add154"
+      },
+      "preds": [
+        "node_166",
+        "node_169"
+      ],
+      "layer": 171
+    },
+    {
+      "id": "node_171",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 172
+    },
+    {
+      "id": "node_172",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract155"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 173
+    },
+    {
+      "id": "node_173",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply156"
+      },
+      "preds": [
+        "node_171",
+        "node_172"
+      ],
+      "layer": 174
+    },
+    {
+      "id": "node_174",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add157"
+      },
+      "preds": [
+        "node_170",
+        "node_173"
+      ],
+      "layer": 175
+    },
+    {
+      "id": "node_175",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_0_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 176
+    },
+    {
+      "id": "node_176",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract158"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 177
+    },
+    {
+      "id": "node_177",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply159"
+      },
+      "preds": [
+        "node_175",
+        "node_176"
+      ],
+      "layer": 178
+    },
+    {
+      "id": "node_178",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add160"
+      },
+      "preds": [
+        "node_174",
+        "node_177"
+      ],
+      "layer": 179
+    },
+    {
+      "id": "node_179",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply161"
+      },
+      "preds": [
+        "node_0",
+        "node_178"
+      ],
+      "layer": 180
+    },
+    {
+      "id": "node_180",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 181
+    },
+    {
+      "id": "node_181",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 182
+    },
+    {
+      "id": "node_182",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract162"
+      },
+      "preds": [
+        "node_3",
+        "node_37"
+      ],
+      "layer": 183
+    },
+    {
+      "id": "node_183",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply163"
+      },
+      "preds": [
+        "node_181",
+        "node_182"
+      ],
+      "layer": 184
+    },
+    {
+      "id": "node_184",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add164"
+      },
+      "preds": [
+        "node_180",
+        "node_183"
+      ],
+      "layer": 185
+    },
+    {
+      "id": "node_185",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 186
+    },
+    {
+      "id": "node_186",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract165"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 187
+    },
+    {
+      "id": "node_187",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply166"
+      },
+      "preds": [
+        "node_185",
+        "node_186"
+      ],
+      "layer": 188
+    },
+    {
+      "id": "node_188",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add167"
+      },
+      "preds": [
+        "node_184",
+        "node_187"
+      ],
+      "layer": 189
+    },
+    {
+      "id": "node_189",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_1_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 190
+    },
+    {
+      "id": "node_190",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract168"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 191
+    },
+    {
+      "id": "node_191",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply169"
+      },
+      "preds": [
+        "node_189",
+        "node_190"
+      ],
+      "layer": 192
+    },
+    {
+      "id": "node_192",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add170"
+      },
+      "preds": [
+        "node_188",
+        "node_191"
+      ],
+      "layer": 193
+    },
+    {
+      "id": "node_193",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply171"
+      },
+      "preds": [
+        "node_0",
+        "node_192"
+      ],
+      "layer": 194
+    },
+    {
+      "id": "node_194",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 195
+    },
+    {
+      "id": "node_195",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 196
+    },
+    {
+      "id": "node_196",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract172"
+      },
+      "preds": [
+        "node_3",
+        "node_37"
+      ],
+      "layer": 197
+    },
+    {
+      "id": "node_197",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply173"
+      },
+      "preds": [
+        "node_195",
+        "node_196"
+      ],
+      "layer": 198
+    },
+    {
+      "id": "node_198",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add174"
+      },
+      "preds": [
+        "node_194",
+        "node_197"
+      ],
+      "layer": 199
+    },
+    {
+      "id": "node_199",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 200
+    },
+    {
+      "id": "node_200",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract175"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 201
+    },
+    {
+      "id": "node_201",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply176"
+      },
+      "preds": [
+        "node_199",
+        "node_200"
+      ],
+      "layer": 202
+    },
+    {
+      "id": "node_202",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add177"
+      },
+      "preds": [
+        "node_198",
+        "node_201"
+      ],
+      "layer": 203
+    },
+    {
+      "id": "node_203",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_1_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 204
+    },
+    {
+      "id": "node_204",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract178"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 205
+    },
+    {
+      "id": "node_205",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply179"
+      },
+      "preds": [
+        "node_203",
+        "node_204"
+      ],
+      "layer": 206
+    },
+    {
+      "id": "node_206",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add180"
+      },
+      "preds": [
+        "node_202",
+        "node_205"
+      ],
+      "layer": 207
+    },
+    {
+      "id": "node_207",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply181"
+      },
+      "preds": [
+        "node_0",
+        "node_206"
+      ],
+      "layer": 208
+    },
+    {
+      "id": "node_208",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 209
+    },
+    {
+      "id": "node_209",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 210
+    },
+    {
+      "id": "node_210",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract182"
+      },
+      "preds": [
+        "node_3",
+        "node_66"
+      ],
+      "layer": 211
+    },
+    {
+      "id": "node_211",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply183"
+      },
+      "preds": [
+        "node_209",
+        "node_210"
+      ],
+      "layer": 212
+    },
+    {
+      "id": "node_212",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add184"
+      },
+      "preds": [
+        "node_208",
+        "node_211"
+      ],
+      "layer": 213
+    },
+    {
+      "id": "node_213",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 214
+    },
+    {
+      "id": "node_214",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract185"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 215
+    },
+    {
+      "id": "node_215",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply186"
+      },
+      "preds": [
+        "node_213",
+        "node_214"
+      ],
+      "layer": 216
+    },
+    {
+      "id": "node_216",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add187"
+      },
+      "preds": [
+        "node_212",
+        "node_215"
+      ],
+      "layer": 217
+    },
+    {
+      "id": "node_217",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_2_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 218
+    },
+    {
+      "id": "node_218",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract188"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 219
+    },
+    {
+      "id": "node_219",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply189"
+      },
+      "preds": [
+        "node_217",
+        "node_218"
+      ],
+      "layer": 220
+    },
+    {
+      "id": "node_220",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add190"
+      },
+      "preds": [
+        "node_216",
+        "node_219"
+      ],
+      "layer": 221
+    },
+    {
+      "id": "node_221",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply191"
+      },
+      "preds": [
+        "node_0",
+        "node_220"
+      ],
+      "layer": 222
+    },
+    {
+      "id": "node_222",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 223
+    },
+    {
+      "id": "node_223",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 224
+    },
+    {
+      "id": "node_224",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract192"
+      },
+      "preds": [
+        "node_3",
+        "node_66"
+      ],
+      "layer": 225
+    },
+    {
+      "id": "node_225",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply193"
+      },
+      "preds": [
+        "node_223",
+        "node_224"
+      ],
+      "layer": 226
+    },
+    {
+      "id": "node_226",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add194"
+      },
+      "preds": [
+        "node_222",
+        "node_225"
+      ],
+      "layer": 227
+    },
+    {
+      "id": "node_227",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 228
+    },
+    {
+      "id": "node_228",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract195"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 229
+    },
+    {
+      "id": "node_229",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply196"
+      },
+      "preds": [
+        "node_227",
+        "node_228"
+      ],
+      "layer": 230
+    },
+    {
+      "id": "node_230",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add197"
+      },
+      "preds": [
+        "node_226",
+        "node_229"
+      ],
+      "layer": 231
+    },
+    {
+      "id": "node_231",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_2_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 232
+    },
+    {
+      "id": "node_232",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract198"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 233
+    },
+    {
+      "id": "node_233",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply199"
+      },
+      "preds": [
+        "node_231",
+        "node_232"
+      ],
+      "layer": 234
+    },
+    {
+      "id": "node_234",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add200"
+      },
+      "preds": [
+        "node_230",
+        "node_233"
+      ],
+      "layer": 235
+    },
+    {
+      "id": "node_235",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply201"
+      },
+      "preds": [
+        "node_0",
+        "node_234"
+      ],
+      "layer": 236
+    },
+    {
+      "id": "node_236",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 237
+    },
+    {
+      "id": "node_237",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 238
+    },
+    {
+      "id": "node_238",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract202"
+      },
+      "preds": [
+        "node_3",
+        "node_95"
+      ],
+      "layer": 239
+    },
+    {
+      "id": "node_239",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply203"
+      },
+      "preds": [
+        "node_237",
+        "node_238"
+      ],
+      "layer": 240
+    },
+    {
+      "id": "node_240",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add204"
+      },
+      "preds": [
+        "node_236",
+        "node_239"
+      ],
+      "layer": 241
+    },
+    {
+      "id": "node_241",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 242
+    },
+    {
+      "id": "node_242",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract205"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 243
+    },
+    {
+      "id": "node_243",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply206"
+      },
+      "preds": [
+        "node_241",
+        "node_242"
+      ],
+      "layer": 244
+    },
+    {
+      "id": "node_244",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add207"
+      },
+      "preds": [
+        "node_240",
+        "node_243"
+      ],
+      "layer": 245
+    },
+    {
+      "id": "node_245",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_3_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 246
+    },
+    {
+      "id": "node_246",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract208"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 247
+    },
+    {
+      "id": "node_247",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply209"
+      },
+      "preds": [
+        "node_245",
+        "node_246"
+      ],
+      "layer": 248
+    },
+    {
+      "id": "node_248",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add210"
+      },
+      "preds": [
+        "node_244",
+        "node_247"
+      ],
+      "layer": 249
+    },
+    {
+      "id": "node_249",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply211"
+      },
+      "preds": [
+        "node_0",
+        "node_248"
+      ],
+      "layer": 250
+    },
+    {
+      "id": "node_250",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 251
+    },
+    {
+      "id": "node_251",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 252
+    },
+    {
+      "id": "node_252",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract212"
+      },
+      "preds": [
+        "node_3",
+        "node_95"
+      ],
+      "layer": 253
+    },
+    {
+      "id": "node_253",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply213"
+      },
+      "preds": [
+        "node_251",
+        "node_252"
+      ],
+      "layer": 254
+    },
+    {
+      "id": "node_254",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add214"
+      },
+      "preds": [
+        "node_250",
+        "node_253"
+      ],
+      "layer": 255
+    },
+    {
+      "id": "node_255",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 256
+    },
+    {
+      "id": "node_256",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract215"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 257
+    },
+    {
+      "id": "node_257",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply216"
+      },
+      "preds": [
+        "node_255",
+        "node_256"
+      ],
+      "layer": 258
+    },
+    {
+      "id": "node_258",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add217"
+      },
+      "preds": [
+        "node_254",
+        "node_257"
+      ],
+      "layer": 259
+    },
+    {
+      "id": "node_259",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_3_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 260
+    },
+    {
+      "id": "node_260",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract218"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 261
+    },
+    {
+      "id": "node_261",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply219"
+      },
+      "preds": [
+        "node_259",
+        "node_260"
+      ],
+      "layer": 262
+    },
+    {
+      "id": "node_262",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add220"
+      },
+      "preds": [
+        "node_258",
+        "node_261"
+      ],
+      "layer": 263
+    },
+    {
+      "id": "node_263",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply221"
+      },
+      "preds": [
+        "node_0",
+        "node_262"
+      ],
+      "layer": 264
+    },
+    {
+      "id": "node_264",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 265
+    },
+    {
+      "id": "node_265",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 266
+    },
+    {
+      "id": "node_266",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract222"
+      },
+      "preds": [
+        "node_3",
+        "node_124"
+      ],
+      "layer": 267
+    },
+    {
+      "id": "node_267",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply223"
+      },
+      "preds": [
+        "node_265",
+        "node_266"
+      ],
+      "layer": 268
+    },
+    {
+      "id": "node_268",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add224"
+      },
+      "preds": [
+        "node_264",
+        "node_267"
+      ],
+      "layer": 269
+    },
+    {
+      "id": "node_269",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 270
+    },
+    {
+      "id": "node_270",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract225"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 271
+    },
+    {
+      "id": "node_271",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply226"
+      },
+      "preds": [
+        "node_269",
+        "node_270"
+      ],
+      "layer": 272
+    },
+    {
+      "id": "node_272",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add227"
+      },
+      "preds": [
+        "node_268",
+        "node_271"
+      ],
+      "layer": 273
+    },
+    {
+      "id": "node_273",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_4_0",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 274
+    },
+    {
+      "id": "node_274",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract228"
+      },
+      "preds": [
+        "node_14",
+        "node_15"
+      ],
+      "layer": 275
+    },
+    {
+      "id": "node_275",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply229"
+      },
+      "preds": [
+        "node_273",
+        "node_274"
+      ],
+      "layer": 276
+    },
+    {
+      "id": "node_276",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add230"
+      },
+      "preds": [
+        "node_272",
+        "node_275"
+      ],
+      "layer": 277
+    },
+    {
+      "id": "node_277",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply231"
+      },
+      "preds": [
+        "node_0",
+        "node_276"
+      ],
+      "layer": 278
+    },
+    {
+      "id": "node_278",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k1_1_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 279
+    },
+    {
+      "id": "node_279",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k2_1_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 280
+    },
+    {
+      "id": "node_280",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract232"
+      },
+      "preds": [
+        "node_3",
+        "node_124"
+      ],
+      "layer": 281
+    },
+    {
+      "id": "node_281",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply233"
+      },
+      "preds": [
+        "node_279",
+        "node_280"
+      ],
+      "layer": 282
+    },
+    {
+      "id": "node_282",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add234"
+      },
+      "preds": [
+        "node_278",
+        "node_281"
+      ],
+      "layer": 283
+    },
+    {
+      "id": "node_283",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k3_1_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 284
+    },
+    {
+      "id": "node_284",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract235"
+      },
+      "preds": [
+        "node_0",
+        "node_157"
+      ],
+      "layer": 285
+    },
+    {
+      "id": "node_285",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply236"
+      },
+      "preds": [
+        "node_283",
+        "node_284"
+      ],
+      "layer": 286
+    },
+    {
+      "id": "node_286",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add237"
+      },
+      "preds": [
+        "node_282",
+        "node_285"
+      ],
+      "layer": 287
+    },
+    {
+      "id": "node_287",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "lat_k4_1_4_1",
+        "value": [
+          9.999999747378752e-06
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 288
+    },
+    {
+      "id": "node_288",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract238"
+      },
+      "preds": [
+        "node_14",
+        "node_30"
+      ],
+      "layer": 289
+    },
+    {
+      "id": "node_289",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply239"
+      },
+      "preds": [
+        "node_287",
+        "node_288"
+      ],
+      "layer": 290
+    },
+    {
+      "id": "node_290",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add240"
+      },
+      "preds": [
+        "node_286",
+        "node_289"
+      ],
+      "layer": 291
+    },
+    {
+      "id": "node_291",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply241"
+      },
+      "preds": [
+        "node_0",
+        "node_290"
+      ],
+      "layer": 292
+    },
+    {
+      "id": "node_292",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel41_inputs"
+      },
+      "preds": [
+        "node_19",
+        "node_34",
+        "node_49",
+        "node_63",
+        "node_78",
+        "node_92",
+        "node_107",
+        "node_121",
+        "node_136",
+        "node_150",
+        "node_165",
+        "node_179",
+        "node_193",
+        "node_207",
+        "node_221",
+        "node_235",
+        "node_249",
+        "node_263",
+        "node_277",
+        "node_291"
+      ],
+      "layer": 293
+    },
+    {
+      "id": "node_293",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_activation0",
+        "dim": [
+          2
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 6
+    },
+    {
+      "id": "node_294",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_activation1",
+        "dim": [
+          5
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 7
+    },
+    {
+      "id": "node_295",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel41_activation2",
+        "dim": [
+          2
+        ],
+        "seq": [],
+        "tw": [
+          20,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 8
+    },
+    {
+      "id": "node_296",
+      "class_name": "nnodely.layers.localmodel._FuzzyProduct",
+      "config": {
+        "name": "LocalModel41_mu"
+      },
+      "preds": [
+        "node_293",
+        "node_294",
+        "node_295"
+      ],
+      "layer": 294
+    },
+    {
+      "id": "node_297",
+      "class_name": "nnodely.layers.localmodel._CellWeight",
+      "config": {
+        "name": "LocalModel41_weighted"
+      },
+      "preds": [
+        "node_292",
+        "node_296"
+      ],
+      "layer": 295
+    },
+    {
+      "id": "node_298",
+      "class_name": "nnodely.layers.localmodel._CellSum",
+      "config": {
+        "name": "LocalModel41_sum"
+      },
+      "preds": [
+        "node_297"
+      ],
+      "layer": 296
+    },
+    {
+      "id": "node_299",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "LocalModel41"
+      },
+      "preds": [
+        "node_298"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_3",
+    "node_0",
+    "node_14",
+    "node_293",
+    "node_294",
+    "node_295"
+  ],
+  "outputs": [
+    "node_299"
+  ]
+}

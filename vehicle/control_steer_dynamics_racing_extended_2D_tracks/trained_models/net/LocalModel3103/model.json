@@ -1,0 +1,4740 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "LocalModel3103",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel3103_input0",
+        "dim": [
+          1
+        ],
+        "seq": [],
+        "tw": [
+          15,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 10
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel3103_inputs"
+      },
+      "preds": [
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0",
+        "node_0"
+      ],
+      "layer": 3146
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel3103_activation0",
+        "dim": [
+          7
+        ],
+        "seq": [],
+        "tw": [
+          15,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 11
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "LocalModel3103_activation1",
+        "dim": [
+          7
+        ],
+        "seq": [],
+        "tw": [
+          15,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 12
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.localmodel._FuzzyProduct",
+      "config": {
+        "name": "LocalModel3103_mu"
+      },
+      "preds": [
+        "node_2",
+        "node_3"
+      ],
+      "layer": 3147
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.localmodel._CellWeight",
+      "config": {
+        "name": "LocalModel3103_weighted"
+      },
+      "preds": [
+        "node_1",
+        "node_4"
+      ],
+      "layer": 3148
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell0",
+        "idx": 0
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3149
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3104",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3150
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3105",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_6",
+        "node_7"
+      ],
+      "layer": 3151
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell1",
+        "idx": 1
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3152
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3106",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3153
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3107",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_9",
+        "node_10"
+      ],
+      "layer": 3154
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell2",
+        "idx": 2
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3155
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3108",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3156
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3109",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_12",
+        "node_13"
+      ],
+      "layer": 3157
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell3",
+        "idx": 3
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3158
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3110",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3159
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3111",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_15",
+        "node_16"
+      ],
+      "layer": 3160
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell4",
+        "idx": 4
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3161
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3112",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3162
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3113",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_18",
+        "node_19"
+      ],
+      "layer": 3163
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell5",
+        "idx": 5
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3164
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3114",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3165
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3115",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_21",
+        "node_22"
+      ],
+      "layer": 3166
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell6",
+        "idx": 6
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3167
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3116",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3168
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3117",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_24",
+        "node_25"
+      ],
+      "layer": 3169
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell7",
+        "idx": 7
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3170
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3118",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3171
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3119",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_27",
+        "node_28"
+      ],
+      "layer": 3172
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell8",
+        "idx": 8
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3173
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3120",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3174
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3121",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_30",
+        "node_31"
+      ],
+      "layer": 3175
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell9",
+        "idx": 9
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3176
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3122",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3177
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3123",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_33",
+        "node_34"
+      ],
+      "layer": 3178
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell10",
+        "idx": 10
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3179
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3124",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3180
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3125",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_36",
+        "node_37"
+      ],
+      "layer": 3181
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell11",
+        "idx": 11
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3182
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3126",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3183
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3127",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_39",
+        "node_40"
+      ],
+      "layer": 3184
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell12",
+        "idx": 12
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3185
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3128",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3186
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3129",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_42",
+        "node_43"
+      ],
+      "layer": 3187
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell13",
+        "idx": 13
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3188
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3130",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3189
+    },
+    {
+      "id": "node_47",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3131",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_45",
+        "node_46"
+      ],
+      "layer": 3190
+    },
+    {
+      "id": "node_48",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell14",
+        "idx": 14
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3191
+    },
+    {
+      "id": "node_49",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3132",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3192
+    },
+    {
+      "id": "node_50",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3133",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_48",
+        "node_49"
+      ],
+      "layer": 3193
+    },
+    {
+      "id": "node_51",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell15",
+        "idx": 15
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3194
+    },
+    {
+      "id": "node_52",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3134",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3195
+    },
+    {
+      "id": "node_53",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3135",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_51",
+        "node_52"
+      ],
+      "layer": 3196
+    },
+    {
+      "id": "node_54",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell16",
+        "idx": 16
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3197
+    },
+    {
+      "id": "node_55",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3136",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3198
+    },
+    {
+      "id": "node_56",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3137",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_54",
+        "node_55"
+      ],
+      "layer": 3199
+    },
+    {
+      "id": "node_57",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell17",
+        "idx": 17
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3200
+    },
+    {
+      "id": "node_58",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3138",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3201
+    },
+    {
+      "id": "node_59",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3139",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_57",
+        "node_58"
+      ],
+      "layer": 3202
+    },
+    {
+      "id": "node_60",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell18",
+        "idx": 18
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3203
+    },
+    {
+      "id": "node_61",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3140",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3204
+    },
+    {
+      "id": "node_62",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3141",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_60",
+        "node_61"
+      ],
+      "layer": 3205
+    },
+    {
+      "id": "node_63",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell19",
+        "idx": 19
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3206
+    },
+    {
+      "id": "node_64",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3142",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3207
+    },
+    {
+      "id": "node_65",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3143",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_63",
+        "node_64"
+      ],
+      "layer": 3208
+    },
+    {
+      "id": "node_66",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell20",
+        "idx": 20
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3209
+    },
+    {
+      "id": "node_67",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3144",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3210
+    },
+    {
+      "id": "node_68",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3145",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_66",
+        "node_67"
+      ],
+      "layer": 3211
+    },
+    {
+      "id": "node_69",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell21",
+        "idx": 21
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3212
+    },
+    {
+      "id": "node_70",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3146",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3213
+    },
+    {
+      "id": "node_71",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3147",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_69",
+        "node_70"
+      ],
+      "layer": 3214
+    },
+    {
+      "id": "node_72",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell22",
+        "idx": 22
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3215
+    },
+    {
+      "id": "node_73",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3148",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3216
+    },
+    {
+      "id": "node_74",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3149",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_72",
+        "node_73"
+      ],
+      "layer": 3217
+    },
+    {
+      "id": "node_75",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell23",
+        "idx": 23
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3218
+    },
+    {
+      "id": "node_76",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3150",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3219
+    },
+    {
+      "id": "node_77",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3151",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_75",
+        "node_76"
+      ],
+      "layer": 3220
+    },
+    {
+      "id": "node_78",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell24",
+        "idx": 24
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3221
+    },
+    {
+      "id": "node_79",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3152",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3222
+    },
+    {
+      "id": "node_80",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3153",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_78",
+        "node_79"
+      ],
+      "layer": 3223
+    },
+    {
+      "id": "node_81",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell25",
+        "idx": 25
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3224
+    },
+    {
+      "id": "node_82",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3154",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3225
+    },
+    {
+      "id": "node_83",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3155",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_81",
+        "node_82"
+      ],
+      "layer": 3226
+    },
+    {
+      "id": "node_84",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell26",
+        "idx": 26
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3227
+    },
+    {
+      "id": "node_85",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3156",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3228
+    },
+    {
+      "id": "node_86",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3157",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_84",
+        "node_85"
+      ],
+      "layer": 3229
+    },
+    {
+      "id": "node_87",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell27",
+        "idx": 27
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3230
+    },
+    {
+      "id": "node_88",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3158",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3231
+    },
+    {
+      "id": "node_89",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3159",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_87",
+        "node_88"
+      ],
+      "layer": 3232
+    },
+    {
+      "id": "node_90",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell28",
+        "idx": 28
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3233
+    },
+    {
+      "id": "node_91",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3160",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3234
+    },
+    {
+      "id": "node_92",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3161",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_90",
+        "node_91"
+      ],
+      "layer": 3235
+    },
+    {
+      "id": "node_93",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell29",
+        "idx": 29
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3236
+    },
+    {
+      "id": "node_94",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3162",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3237
+    },
+    {
+      "id": "node_95",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3163",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_93",
+        "node_94"
+      ],
+      "layer": 3238
+    },
+    {
+      "id": "node_96",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell30",
+        "idx": 30
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3239
+    },
+    {
+      "id": "node_97",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3164",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3240
+    },
+    {
+      "id": "node_98",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3165",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_96",
+        "node_97"
+      ],
+      "layer": 3241
+    },
+    {
+      "id": "node_99",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell31",
+        "idx": 31
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3242
+    },
+    {
+      "id": "node_100",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3166",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3243
+    },
+    {
+      "id": "node_101",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3167",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_99",
+        "node_100"
+      ],
+      "layer": 3244
+    },
+    {
+      "id": "node_102",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell32",
+        "idx": 32
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3245
+    },
+    {
+      "id": "node_103",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3168",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3246
+    },
+    {
+      "id": "node_104",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3169",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_102",
+        "node_103"
+      ],
+      "layer": 3247
+    },
+    {
+      "id": "node_105",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell33",
+        "idx": 33
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3248
+    },
+    {
+      "id": "node_106",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3170",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3249
+    },
+    {
+      "id": "node_107",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3171",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_105",
+        "node_106"
+      ],
+      "layer": 3250
+    },
+    {
+      "id": "node_108",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell34",
+        "idx": 34
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3251
+    },
+    {
+      "id": "node_109",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3172",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3252
+    },
+    {
+      "id": "node_110",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3173",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_108",
+        "node_109"
+      ],
+      "layer": 3253
+    },
+    {
+      "id": "node_111",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell35",
+        "idx": 35
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3254
+    },
+    {
+      "id": "node_112",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3174",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3255
+    },
+    {
+      "id": "node_113",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3175",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_111",
+        "node_112"
+      ],
+      "layer": 3256
+    },
+    {
+      "id": "node_114",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell36",
+        "idx": 36
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3257
+    },
+    {
+      "id": "node_115",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3176",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3258
+    },
+    {
+      "id": "node_116",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3177",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_114",
+        "node_115"
+      ],
+      "layer": 3259
+    },
+    {
+      "id": "node_117",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell37",
+        "idx": 37
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3260
+    },
+    {
+      "id": "node_118",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3178",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3261
+    },
+    {
+      "id": "node_119",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3179",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_117",
+        "node_118"
+      ],
+      "layer": 3262
+    },
+    {
+      "id": "node_120",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell38",
+        "idx": 38
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3263
+    },
+    {
+      "id": "node_121",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3180",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3264
+    },
+    {
+      "id": "node_122",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3181",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_120",
+        "node_121"
+      ],
+      "layer": 3265
+    },
+    {
+      "id": "node_123",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell39",
+        "idx": 39
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3266
+    },
+    {
+      "id": "node_124",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3182",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3267
+    },
+    {
+      "id": "node_125",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3183",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_123",
+        "node_124"
+      ],
+      "layer": 3268
+    },
+    {
+      "id": "node_126",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell40",
+        "idx": 40
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3269
+    },
+    {
+      "id": "node_127",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3184",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3270
+    },
+    {
+      "id": "node_128",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3185",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_126",
+        "node_127"
+      ],
+      "layer": 3271
+    },
+    {
+      "id": "node_129",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell41",
+        "idx": 41
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3272
+    },
+    {
+      "id": "node_130",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3186",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3273
+    },
+    {
+      "id": "node_131",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3187",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_129",
+        "node_130"
+      ],
+      "layer": 3274
+    },
+    {
+      "id": "node_132",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell42",
+        "idx": 42
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3275
+    },
+    {
+      "id": "node_133",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3188",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3276
+    },
+    {
+      "id": "node_134",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3189",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_132",
+        "node_133"
+      ],
+      "layer": 3277
+    },
+    {
+      "id": "node_135",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell43",
+        "idx": 43
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3278
+    },
+    {
+      "id": "node_136",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3190",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3279
+    },
+    {
+      "id": "node_137",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3191",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_135",
+        "node_136"
+      ],
+      "layer": 3280
+    },
+    {
+      "id": "node_138",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell44",
+        "idx": 44
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3281
+    },
+    {
+      "id": "node_139",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3192",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3282
+    },
+    {
+      "id": "node_140",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3193",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_138",
+        "node_139"
+      ],
+      "layer": 3283
+    },
+    {
+      "id": "node_141",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell45",
+        "idx": 45
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3284
+    },
+    {
+      "id": "node_142",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3194",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3285
+    },
+    {
+      "id": "node_143",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3195",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_141",
+        "node_142"
+      ],
+      "layer": 3286
+    },
+    {
+      "id": "node_144",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell46",
+        "idx": 46
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3287
+    },
+    {
+      "id": "node_145",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3196",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3288
+    },
+    {
+      "id": "node_146",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3197",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_144",
+        "node_145"
+      ],
+      "layer": 3289
+    },
+    {
+      "id": "node_147",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell47",
+        "idx": 47
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3290
+    },
+    {
+      "id": "node_148",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3198",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3291
+    },
+    {
+      "id": "node_149",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3199",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_147",
+        "node_148"
+      ],
+      "layer": 3292
+    },
+    {
+      "id": "node_150",
+      "class_name": "nnodely.layers.localmodel._CellSelect",
+      "config": {
+        "name": "LocalModel3103_cell48",
+        "idx": 48
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 3293
+    },
+    {
+      "id": "node_151",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "Parameter3200",
+        "value": [
+          [
+            9.999999747378752e-05
+          ],
+          [
+            6.996725278440863e-05
+          ],
+          [
+            4.895416714134626e-05
+          ],
+          [
+            3.4251886972924694e-05
+          ],
+          [
+            2.39651035371935e-05
+          ],
+          [
+            1.676772444625385e-05
+          ],
+          [
+            1.1731916856660973e-05
+          ],
+          [
+            8.208499821193982e-06
+          ],
+          [
+            5.743262136093108e-06
+          ],
+          [
+            4.018402705696644e-06
+          ],
+          [
+            2.811565991578391e-06
+          ],
+          [
+            1.9671754216687987e-06
+          ],
+          [
+            1.3763786910203635e-06
+          ],
+          [
+            9.63014372246107e-07
+          ],
+          [
+            6.737947160218027e-07
+          ]
+        ],
+        "initializer": "random_normal",
+        "dim": [
+          15,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true
+      },
+      "preds": [],
+      "layer": 3294
+    },
+    {
+      "id": "node_152",
+      "class_name": "nnodely.layers.fir.Fir",
+      "config": {
+        "name": "Fir3201",
+        "kernel": true,
+        "bias": false,
+        "features": 1,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_150",
+        "node_151"
+      ],
+      "layer": 3295
+    },
+    {
+      "id": "node_153",
+      "class_name": "nnodely.layers.localmodel._CellStack",
+      "config": {
+        "name": "LocalModel3103_outputs"
+      },
+      "preds": [
+        "node_8",
+        "node_11",
+        "node_14",
+        "node_17",
+        "node_20",
+        "node_23",
+        "node_26",
+        "node_29",
+        "node_32",
+        "node_35",
+        "node_38",
+        "node_41",
+        "node_44",
+        "node_47",
+        "node_50",
+        "node_53",
+        "node_56",
+        "node_59",
+        "node_62",
+        "node_65",
+        "node_68",
+        "node_71",
+        "node_74",
+        "node_77",
+        "node_80",
+        "node_83",
+        "node_86",
+        "node_89",
+        "node_92",
+        "node_95",
+        "node_98",
+        "node_101",
+        "node_104",
+        "node_107",
+        "node_110",
+        "node_113",
+        "node_116",
+        "node_119",
+        "node_122",
+        "node_125",
+        "node_128",
+        "node_131",
+        "node_134",
+        "node_137",
+        "node_140",
+        "node_143",
+        "node_146",
+        "node_149",
+        "node_152"
+      ],
+      "layer": 3296
+    },
+    {
+      "id": "node_154",
+      "class_name": "nnodely.layers.localmodel._CellSum",
+      "config": {
+        "name": "LocalModel3103_sum"
+      },
+      "preds": [
+        "node_153"
+      ],
+      "layer": 3297
+    },
+    {
+      "id": "node_155",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "LocalModel3103"
+      },
+      "preds": [
+        "node_154"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_2",
+    "node_3"
+  ],
+  "outputs": [
+    "node_155"
+  ]
+}
