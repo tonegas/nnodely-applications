@@ -1,0 +1,88 @@
+<mujoco model="z1">
+  <compiler angle="radian" meshdir="../unitree_z1/assets"/>
+
+  <option integrator="implicitfast"/>
+
+  <size nkey="1"/>
+
+  <default>
+    <default class="z1">
+      <joint damping="1" frictionloss="1"/>
+      <general forcerange="-30 30" biastype="affine" gainprm="1000" biasprm="0 -1000 -100"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="cylinder" group="3"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="z1_Link00" content_type="model/stl" file="z1_Link00.stl"/>
+    <mesh name="z1_Link01" content_type="model/stl" file="z1_Link01.stl"/>
+    <mesh name="z1_Link02" content_type="model/stl" file="z1_Link02.stl"/>
+    <mesh name="z1_Link03" content_type="model/stl" file="z1_Link03.stl"/>
+    <mesh name="z1_Link04" content_type="model/stl" file="z1_Link04.stl"/>
+    <mesh name="z1_Link05" content_type="model/stl" file="z1_Link05.stl"/>
+    <mesh name="z1_Link06" content_type="model/stl" file="z1_Link06.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="link00" childclass="z1">
+      <inertial pos="-0.00518595 -0.00207004 0.0262115" quat="-0.00692194 0.682592 0.00133293 0.730766" mass="0.485417" diaginertia="0.000506909 0.00039609 0.000361224"/>
+      <geom class="visual" quat="1 0 0 0" mesh="z1_Link00"/>
+      <geom class="collision" size="0.0325 0.0255" pos="0 0 0.0255"/>
+      <body name="link01" pos="0 0 0.0585">
+        <inertial pos="0.000920456 -7.748e-05 0.024912" quat="0.708578 0.705633 0.000281462 -0.000355927" mass="0.72891" diaginertia="0.00131065 0.000857263 0.000734649"/>
+        <joint name="joint1" range="-2.61799 2.61799"/>
+        <geom class="visual" quat="1 0 0 0" mesh="z1_Link01"/>
+        <body name="link02" pos="0 0 0.045">
+          <inertial pos="-0.108696 0.000534632 0.00250128" quat="0.00748058 0.707092 -0.0114473 0.70699" mass="1.26658" diaginertia="0.0222086 0.0218935 0.000904762"/>
+          <joint name="joint2" range="0 2.96706" damping="2" axis="0 1 0"/>
+          <geom class="visual" pos="1.01308e-15 -3.55618e-17 1.69407e-20" quat="1 0 0 0" mesh="z1_Link02"/>
+          <geom class="collision" size="0.0325 0.051" quat="0.707107 0.707107 0 0"/>
+          <geom class="collision" size="0.0225 0.1175" pos="-0.1625 0 0" quat="0.707107 0 0.707107 0"/>
+          <geom class="collision" size="0.0325 0.0255" pos="-0.35 0 0" quat="0.707107 0.707107 0 0"/>
+          <body name="link03" pos="-0.35 0 0">
+            <inertial pos="0.106258 -0.0062193 0.0344545" quat="0.540557 0.443575 0.426319 0.573839" mass="0.784957" diaginertia="0.0102369 0.010069 0.000598994"/>
+            <joint name="joint3" range="-2.87979 0" axis="0 1 0"/>
+            <geom class="visual" pos="-4.44089e-16 2.34188e-17 -1.52656e-16" quat="1 0 0 0" mesh="z1_Link03"/>
+            <geom class="collision" size="0.02 0.058" pos="0.128 0 0.055" quat="0.707107 0 0.707107 0"/>
+            <geom class="collision" size="0.0325 0.0295" pos="0.2205 0 0.055" quat="0.5 -0.5 0.5 0.5"/>
+            <body name="link04" pos="0.218 0 0.057">
+              <inertial pos="0.0443493 0.00423614 -0.00124038" quat="0.0390835 0.726445 -0.0526787 0.684087" mass="0.510836" diaginertia="0.000907891 0.000869855 0.000279912"/>
+              <joint name="joint4" range="-1.51844 1.51844" axis="0 1 0"/>
+              <geom class="visual" pos="-2.70617e-16 -3.72966e-17 2.77556e-17" quat="1 0 0 0" mesh="z1_Link04"/>
+              <geom class="collision" size="0.0325 0.0335" pos="0.072 0 0"/>
+              <body name="link05" pos="0.07 0 0">
+                <inertial pos="0.0331386 0.000742168 0.007065" quat="0.462205 0.535209 0.53785 0.45895" mass="0.380326" diaginertia="0.000614545 0.000601743 0.000183972"/>
+                <joint name="joint5" range="-1.3439 1.3439"/>
+                <geom class="visual" quat="1 0 0 0" mesh="z1_Link05"/>
+                <body name="link06" pos="0.0492 0 0">
+                  <inertial pos="0.0226973 0.000712403 -0.00133734" quat="0.998779 0.0457735 -0.00663717 0.0173548" mass="0.299641" diaginertia="0.000179257 0.000144188 0.000143525"/>
+                  <joint name="joint6" range="-2.79253 2.79253" axis="1 0 0"/>
+                  <geom class="visual" quat="1 0 0 0" mesh="z1_Link06"/>
+                  <geom class="collision" size="0.0325 0.0255" pos="0.0255 0 0" quat="0.707107 0 0.707107 0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="motor1" class="z1" joint="joint1" ctrlrange="-2.61799 2.61799"/>
+    <general name="motor2" class="z1" joint="joint2" ctrlrange="0 2.96706" forcerange="-60 60" gainprm="1500" biasprm="0 -1500 -150"/>
+    <general name="motor3" class="z1" joint="joint3" ctrlrange="-2.87979 0"/>
+    <general name="motor4" class="z1" joint="joint4" ctrlrange="-1.51844 1.51844"/>
+    <general name="motor5" class="z1" joint="joint5" ctrlrange="-1.3439 1.3439"/>
+    <general name="motor6" class="z1" joint="joint6" ctrlrange="-2.79253 2.79253"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0.785 -0.261 -0.523 0 0" ctrl="0 0.785 -0.261 -0.523 0 0"/>
+  </keyframe>
+</mujoco>

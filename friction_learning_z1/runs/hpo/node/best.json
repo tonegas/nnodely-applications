@@ -1,0 +1,14 @@
+{
+ "value": 0.036598091911448465,
+ "trial": 21,
+ "overrides": {
+  "lr1": 0.0013731862282888902,
+  "lr2": 0.000348875062911158,
+  "horizon": 10,
+  "node_hidden": 128,
+  "node_depth": 2,
+  "method": "rk4",
+  "epochs1": 600
+ },
+ "trials": 24
+}

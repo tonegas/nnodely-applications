@@ -1,0 +1,1204 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "z1",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "q",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3,
+      "feedback": {
+        "update": "node_71",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant555",
+        "value": [
+          0.009999999776482582
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "dq",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 4,
+      "feedback": {
+        "update": "node_69",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "tau",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 5
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1340",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1334",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_1",
+        "centers": [
+          -1.0990999937057495,
+          0.9251000285148621
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_5"
+      ],
+      "layer": 4
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1335",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 5
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_2",
+        "centers": [
+          0.4706999957561493,
+          2.246299982070923
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1336",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 7
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_3",
+        "centers": [
+          -2.3366000652313232,
+          -0.5681999921798706
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_9"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1337",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 9
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_4",
+        "centers": [
+          -0.951200008392334,
+          0.9765999913215637
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_11"
+      ],
+      "layer": 10
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1338",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_5",
+        "centers": [
+          -0.861299991607666,
+          0.9628999829292297
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_13"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1339",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 13
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_6",
+        "centers": [
+          -1.169700026512146,
+          1.3178999423980713
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_15"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_1_7"
+      },
+      "preds": [
+        "node_4",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_1_7",
+      "model_id": 0
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_1_7"
+      },
+      "preds": [
+        "node_17"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1357",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 39
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_2_7"
+      },
+      "preds": [
+        "node_19",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_2_7",
+      "model_id": 1
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_2_7"
+      },
+      "preds": [
+        "node_20"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1374",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 63
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_3_7"
+      },
+      "preds": [
+        "node_22",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_3_7",
+      "model_id": 2
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_3_7"
+      },
+      "preds": [
+        "node_23"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1391",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 87
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_4_7"
+      },
+      "preds": [
+        "node_25",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_4_7",
+      "model_id": 3
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_4_7"
+      },
+      "preds": [
+        "node_26"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1408",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 111
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_5_7"
+      },
+      "preds": [
+        "node_28",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_5_7",
+      "model_id": 4
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_5_7"
+      },
+      "preds": [
+        "node_29"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1425",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 135
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "friction_6_7"
+      },
+      "preds": [
+        "node_31",
+        "node_6",
+        "node_8",
+        "node_10",
+        "node_12",
+        "node_14",
+        "node_16"
+      ],
+      "model": "friction_6_7",
+      "model_id": 5
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "friction_6_7"
+      },
+      "preds": [
+        "node_32"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate1442",
+        "axis": 0
+      },
+      "preds": [
+        "node_18",
+        "node_21",
+        "node_24",
+        "node_27",
+        "node_30",
+        "node_33"
+      ],
+      "layer": 159
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract1443"
+      },
+      "preds": [
+        "node_3",
+        "node_34"
+      ],
+      "layer": 160
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1450",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 161
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1444",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 162
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_1",
+        "centers": [
+          -1.0990999937057495,
+          0.9251000285148621
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_37"
+      ],
+      "layer": 4
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1445",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 163
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_2",
+        "centers": [
+          0.4706999957561493,
+          2.246299982070923
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_39"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1446",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 164
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_3",
+        "centers": [
+          -2.3366000652313232,
+          -0.5681999921798706
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_41"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1447",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 165
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_4",
+        "centers": [
+          -0.951200008392334,
+          0.9765999913215637
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_43"
+      ],
+      "layer": 10
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1448",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 166
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_5",
+        "centers": [
+          -0.861299991607666,
+          0.9628999829292297
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_45"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_47",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1449",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_0"
+      ],
+      "layer": 167
+    },
+    {
+      "id": "node_48",
+      "class_name": "nnodely.layers.fuzzify.Fuzzify",
+      "config": {
+        "name": "mu_6",
+        "centers": [
+          -1.169700026512146,
+          1.3178999423980713
+        ],
+        "function": [
+          "Triangular",
+          "Triangular"
+        ],
+        "bounds": true,
+        "normalize": false,
+        "layers": []
+      },
+      "preds": [
+        "node_47"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_49",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_1_5"
+      },
+      "preds": [
+        "node_36",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_1_5",
+      "model_id": 6
+    },
+    {
+      "id": "node_50",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_1_5"
+      },
+      "preds": [
+        "node_49"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_51",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1476",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 198
+    },
+    {
+      "id": "node_52",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_2_5"
+      },
+      "preds": [
+        "node_51",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_2_5",
+      "model_id": 7
+    },
+    {
+      "id": "node_53",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_2_5"
+      },
+      "preds": [
+        "node_52"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_54",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1502",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 227
+    },
+    {
+      "id": "node_55",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_3_5"
+      },
+      "preds": [
+        "node_54",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_3_5",
+      "model_id": 8
+    },
+    {
+      "id": "node_56",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_3_5"
+      },
+      "preds": [
+        "node_55"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_57",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1528",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 256
+    },
+    {
+      "id": "node_58",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_4_5"
+      },
+      "preds": [
+        "node_57",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_4_5",
+      "model_id": 9
+    },
+    {
+      "id": "node_59",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_4_5"
+      },
+      "preds": [
+        "node_58"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_60",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1554",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 285
+    },
+    {
+      "id": "node_61",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_5_5"
+      },
+      "preds": [
+        "node_60",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_5_5",
+      "model_id": 10
+    },
+    {
+      "id": "node_62",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_5_5"
+      },
+      "preds": [
+        "node_61"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_63",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select1580",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 314
+    },
+    {
+      "id": "node_64",
+      "class_name": "nnodely.core.modely.ModelCall",
+      "config": {
+        "name": "dfriction_6_5"
+      },
+      "preds": [
+        "node_63",
+        "node_38",
+        "node_40",
+        "node_42",
+        "node_44",
+        "node_46",
+        "node_48"
+      ],
+      "model": "dfriction_6_5",
+      "model_id": 11
+    },
+    {
+      "id": "node_65",
+      "class_name": "nnodely.core.modely.IntermediateOutput",
+      "config": {
+        "name": "dfriction_6_5"
+      },
+      "preds": [
+        "node_64"
+      ],
+      "output": 0
+    },
+    {
+      "id": "node_66",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate1606",
+        "axis": 0
+      },
+      "preds": [
+        "node_50",
+        "node_53",
+        "node_56",
+        "node_59",
+        "node_62",
+        "node_65"
+      ],
+      "layer": 343
+    },
+    {
+      "id": "node_67",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction2",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "ForwardDynamics",
+          "config": {
+            "name": "forward_dynamics_1",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "model": "/home/dema/projects/friction_z1/v2/assets/unitree_z1/z1.xml",
+            "joints": [
+              "joint1",
+              "joint2",
+              "joint3",
+              "joint4",
+              "joint5",
+              "joint6"
+            ],
+            "dt": 0.01,
+            "gravity": 9.81,
+            "armature": 0.01
+          },
+          "registered_name": "friction_z1>ForwardDynamics"
+        }
+      },
+      "preds": [
+        "node_0",
+        "node_2",
+        "node_35",
+        "node_66"
+      ],
+      "layer": 344
+    },
+    {
+      "id": "node_68",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply1607"
+      },
+      "preds": [
+        "node_1",
+        "node_67"
+      ],
+      "layer": 345
+    },
+    {
+      "id": "node_69",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add1608"
+      },
+      "preds": [
+        "node_2",
+        "node_68"
+      ],
+      "layer": 346
+    },
+    {
+      "id": "node_70",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply1609"
+      },
+      "preds": [
+        "node_1",
+        "node_69"
+      ],
+      "layer": 347
+    },
+    {
+      "id": "node_71",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add1610"
+      },
+      "preds": [
+        "node_0",
+        "node_70"
+      ],
+      "layer": 348
+    },
+    {
+      "id": "node_72",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "q_next"
+      },
+      "preds": [
+        "node_71"
+      ]
+    },
+    {
+      "id": "node_73",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "dq_next"
+      },
+      "preds": [
+        "node_69"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_2",
+    "node_3"
+  ],
+  "outputs": [
+    "node_72",
+    "node_73"
+  ]
+}

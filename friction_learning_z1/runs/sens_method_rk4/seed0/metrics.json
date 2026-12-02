@@ -1,0 +1,845 @@
+{
+ "test": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "ood_fast": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "ood_p2p": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "ood_chirp": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "ood_payload": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "ood_friction": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "stress_delay": {
+  "one_step_dq_rmse": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ],
+  "rollout": {
+   "10": {
+    "windows": 1592,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 95520
+   },
+   "50": {
+    "windows": 312,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 93600
+   },
+   "100": {
+    "windows": 152,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 91200
+   },
+   "200": {
+    "windows": 72,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 86400
+   },
+   "500": {
+    "windows": 24,
+    "q_rmse_final": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "q_rmse_mean": [
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     NaN
+    ],
+    "diverged": 72000
+   }
+  },
+  "friction_rmse_moving": [
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "train_seconds": 1017.8329332992435,
+ "eval_seconds": 535.9445841582492,
+ "parameters": 192
+}

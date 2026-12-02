@@ -1,0 +1,934 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "z1",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "q",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3,
+      "feedback": {
+        "update": "node_32",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant7",
+        "value": [
+          0.009999999776482582
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant23",
+        "value": [
+          0.1666666716337204
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "dq",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 4,
+      "feedback": {
+        "update": "node_45",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply99"
+      },
+      "preds": [
+        "node_2",
+        "node_3"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant25",
+        "value": [
+          0.3333333432674408
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 4
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant5",
+        "value": [
+          0.5
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 5
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "tau",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 5
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction1",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "NeuralODE",
+          "config": {
+            "name": "neural_ode",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "hidden": 128,
+            "depth": 2,
+            "n": 6,
+            "x_mean": [
+              -0.058279406279325485,
+              1.3951143026351929,
+              -1.4216703176498413,
+              -0.0097325025126338,
+              -0.004956155549734831,
+              -0.037585869431495667,
+              0.0034915416035801172,
+              -0.002080582082271576,
+              0.003154473379254341,
+              0.007426164112985134,
+              0.0058173006400465965,
+              -0.01222742348909378,
+              0.00549290981143713,
+              -2.337702751159668,
+              -3.5020382404327393,
+              -0.6670584678649902,
+              -0.0015875289682298899,
+              -0.026415197178721428
+            ],
+            "x_std": [
+              0.5152759552001953,
+              0.4545612037181854,
+              0.43440306186676025,
+              0.47901374101638794,
+              0.44839099049568176,
+              0.5727280974388123,
+              0.7328451871871948,
+              0.6587970852851868,
+              0.7051680684089661,
+              0.709054708480835,
+              0.6138675808906555,
+              0.6978746652603149,
+              1.5118777751922607,
+              5.353468418121338,
+              2.424792528152466,
+              1.8317041397094727,
+              1.6658551692962646,
+              1.6236250400543213
+            ],
+            "y_mean": [
+              0.011595533229410648,
+              0.004088748712092638,
+              -0.0035181392449885607,
+              -0.005607924424111843,
+              -0.010975205339491367,
+              -0.0015973811969161034
+            ],
+            "y_std": [
+              2.862200975418091,
+              2.8465511798858643,
+              3.2486369609832764,
+              4.746683597564697,
+              4.280148983001709,
+              4.06833553314209
+            ]
+          },
+          "registered_name": "friction_z1>NeuralODE"
+        }
+      },
+      "preds": [
+        "node_0",
+        "node_3",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply86"
+      },
+      "preds": [
+        "node_6",
+        "node_8"
+      ],
+      "layer": 7
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply87"
+      },
+      "preds": [
+        "node_1",
+        "node_9"
+      ],
+      "layer": 8
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add88"
+      },
+      "preds": [
+        "node_3",
+        "node_10"
+      ],
+      "layer": 9
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply100"
+      },
+      "preds": [
+        "node_5",
+        "node_11"
+      ],
+      "layer": 10
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add103"
+      },
+      "preds": [
+        "node_4",
+        "node_12"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply83"
+      },
+      "preds": [
+        "node_6",
+        "node_3"
+      ],
+      "layer": 12
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply84"
+      },
+      "preds": [
+        "node_1",
+        "node_14"
+      ],
+      "layer": 13
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add85"
+      },
+      "preds": [
+        "node_0",
+        "node_15"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction1",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "NeuralODE",
+          "config": {
+            "name": "neural_ode",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "hidden": 128,
+            "depth": 2,
+            "n": 6,
+            "x_mean": [
+              -0.058279406279325485,
+              1.3951143026351929,
+              -1.4216703176498413,
+              -0.0097325025126338,
+              -0.004956155549734831,
+              -0.037585869431495667,
+              0.0034915416035801172,
+              -0.002080582082271576,
+              0.003154473379254341,
+              0.007426164112985134,
+              0.0058173006400465965,
+              -0.01222742348909378,
+              0.00549290981143713,
+              -2.337702751159668,
+              -3.5020382404327393,
+              -0.6670584678649902,
+              -0.0015875289682298899,
+              -0.026415197178721428
+            ],
+            "x_std": [
+              0.5152759552001953,
+              0.4545612037181854,
+              0.43440306186676025,
+              0.47901374101638794,
+              0.44839099049568176,
+              0.5727280974388123,
+              0.7328451871871948,
+              0.6587970852851868,
+              0.7051680684089661,
+              0.709054708480835,
+              0.6138675808906555,
+              0.6978746652603149,
+              1.5118777751922607,
+              5.353468418121338,
+              2.424792528152466,
+              1.8317041397094727,
+              1.6658551692962646,
+              1.6236250400543213
+            ],
+            "y_mean": [
+              0.011595533229410648,
+              0.004088748712092638,
+              -0.0035181392449885607,
+              -0.005607924424111843,
+              -0.010975205339491367,
+              -0.0015973811969161034
+            ],
+            "y_std": [
+              2.862200975418091,
+              2.8465511798858643,
+              3.2486369609832764,
+              4.746683597564697,
+              4.280148983001709,
+              4.06833553314209
+            ]
+          },
+          "registered_name": "friction_z1>NeuralODE"
+        }
+      },
+      "preds": [
+        "node_16",
+        "node_11",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply92"
+      },
+      "preds": [
+        "node_6",
+        "node_17"
+      ],
+      "layer": 15
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply93"
+      },
+      "preds": [
+        "node_1",
+        "node_18"
+      ],
+      "layer": 16
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add94"
+      },
+      "preds": [
+        "node_3",
+        "node_19"
+      ],
+      "layer": 17
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply101"
+      },
+      "preds": [
+        "node_5",
+        "node_20"
+      ],
+      "layer": 18
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add104"
+      },
+      "preds": [
+        "node_13",
+        "node_21"
+      ],
+      "layer": 19
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply89"
+      },
+      "preds": [
+        "node_6",
+        "node_11"
+      ],
+      "layer": 20
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply90"
+      },
+      "preds": [
+        "node_1",
+        "node_23"
+      ],
+      "layer": 21
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add91"
+      },
+      "preds": [
+        "node_0",
+        "node_24"
+      ],
+      "layer": 22
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction1",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "NeuralODE",
+          "config": {
+            "name": "neural_ode",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "hidden": 128,
+            "depth": 2,
+            "n": 6,
+            "x_mean": [
+              -0.058279406279325485,
+              1.3951143026351929,
+              -1.4216703176498413,
+              -0.0097325025126338,
+              -0.004956155549734831,
+              -0.037585869431495667,
+              0.0034915416035801172,
+              -0.002080582082271576,
+              0.003154473379254341,
+              0.007426164112985134,
+              0.0058173006400465965,
+              -0.01222742348909378,
+              0.00549290981143713,
+              -2.337702751159668,
+              -3.5020382404327393,
+              -0.6670584678649902,
+              -0.0015875289682298899,
+              -0.026415197178721428
+            ],
+            "x_std": [
+              0.5152759552001953,
+              0.4545612037181854,
+              0.43440306186676025,
+              0.47901374101638794,
+              0.44839099049568176,
+              0.5727280974388123,
+              0.7328451871871948,
+              0.6587970852851868,
+              0.7051680684089661,
+              0.709054708480835,
+              0.6138675808906555,
+              0.6978746652603149,
+              1.5118777751922607,
+              5.353468418121338,
+              2.424792528152466,
+              1.8317041397094727,
+              1.6658551692962646,
+              1.6236250400543213
+            ],
+            "y_mean": [
+              0.011595533229410648,
+              0.004088748712092638,
+              -0.0035181392449885607,
+              -0.005607924424111843,
+              -0.010975205339491367,
+              -0.0015973811969161034
+            ],
+            "y_std": [
+              2.862200975418091,
+              2.8465511798858643,
+              3.2486369609832764,
+              4.746683597564697,
+              4.280148983001709,
+              4.06833553314209
+            ]
+          },
+          "registered_name": "friction_z1>NeuralODE"
+        }
+      },
+      "preds": [
+        "node_25",
+        "node_20",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply97"
+      },
+      "preds": [
+        "node_1",
+        "node_26"
+      ],
+      "layer": 23
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add98"
+      },
+      "preds": [
+        "node_3",
+        "node_27"
+      ],
+      "layer": 24
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply102"
+      },
+      "preds": [
+        "node_2",
+        "node_28"
+      ],
+      "layer": 25
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add105"
+      },
+      "preds": [
+        "node_22",
+        "node_29"
+      ],
+      "layer": 26
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply106"
+      },
+      "preds": [
+        "node_1",
+        "node_30"
+      ],
+      "layer": 27
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add107"
+      },
+      "preds": [
+        "node_0",
+        "node_31"
+      ],
+      "layer": 28
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "q_next"
+      },
+      "preds": [
+        "node_32"
+      ]
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply108"
+      },
+      "preds": [
+        "node_2",
+        "node_8"
+      ],
+      "layer": 29
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply109"
+      },
+      "preds": [
+        "node_5",
+        "node_17"
+      ],
+      "layer": 30
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add112"
+      },
+      "preds": [
+        "node_34",
+        "node_35"
+      ],
+      "layer": 31
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply110"
+      },
+      "preds": [
+        "node_5",
+        "node_26"
+      ],
+      "layer": 32
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add113"
+      },
+      "preds": [
+        "node_36",
+        "node_37"
+      ],
+      "layer": 33
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply95"
+      },
+      "preds": [
+        "node_1",
+        "node_20"
+      ],
+      "layer": 34
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add96"
+      },
+      "preds": [
+        "node_0",
+        "node_39"
+      ],
+      "layer": 35
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction1",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "NeuralODE",
+          "config": {
+            "name": "neural_ode",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "hidden": 128,
+            "depth": 2,
+            "n": 6,
+            "x_mean": [
+              -0.058279406279325485,
+              1.3951143026351929,
+              -1.4216703176498413,
+              -0.0097325025126338,
+              -0.004956155549734831,
+              -0.037585869431495667,
+              0.0034915416035801172,
+              -0.002080582082271576,
+              0.003154473379254341,
+              0.007426164112985134,
+              0.0058173006400465965,
+              -0.01222742348909378,
+              0.00549290981143713,
+              -2.337702751159668,
+              -3.5020382404327393,
+              -0.6670584678649902,
+              -0.0015875289682298899,
+              -0.026415197178721428
+            ],
+            "x_std": [
+              0.5152759552001953,
+              0.4545612037181854,
+              0.43440306186676025,
+              0.47901374101638794,
+              0.44839099049568176,
+              0.5727280974388123,
+              0.7328451871871948,
+              0.6587970852851868,
+              0.7051680684089661,
+              0.709054708480835,
+              0.6138675808906555,
+              0.6978746652603149,
+              1.5118777751922607,
+              5.353468418121338,
+              2.424792528152466,
+              1.8317041397094727,
+              1.6658551692962646,
+              1.6236250400543213
+            ],
+            "y_mean": [
+              0.011595533229410648,
+              0.004088748712092638,
+              -0.0035181392449885607,
+              -0.005607924424111843,
+              -0.010975205339491367,
+              -0.0015973811969161034
+            ],
+            "y_std": [
+              2.862200975418091,
+              2.8465511798858643,
+              3.2486369609832764,
+              4.746683597564697,
+              4.280148983001709,
+              4.06833553314209
+            ]
+          },
+          "registered_name": "friction_z1>NeuralODE"
+        }
+      },
+      "preds": [
+        "node_40",
+        "node_28",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply111"
+      },
+      "preds": [
+        "node_2",
+        "node_41"
+      ],
+      "layer": 36
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add114"
+      },
+      "preds": [
+        "node_38",
+        "node_42"
+      ],
+      "layer": 37
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply115"
+      },
+      "preds": [
+        "node_1",
+        "node_43"
+      ],
+      "layer": 38
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add116"
+      },
+      "preds": [
+        "node_3",
+        "node_44"
+      ],
+      "layer": 39
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "dq_next"
+      },
+      "preds": [
+        "node_45"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_3",
+    "node_7"
+  ],
+  "outputs": [
+    "node_33",
+    "node_46"
+  ]
+}

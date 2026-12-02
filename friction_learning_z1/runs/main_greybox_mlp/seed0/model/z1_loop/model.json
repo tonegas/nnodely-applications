@@ -1,0 +1,2261 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "z1",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "q",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3,
+      "feedback": {
+        "update": "node_132",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant110",
+        "value": [
+          0.009999999776482582
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "dq",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 4,
+      "feedback": {
+        "update": "node_130",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "tau",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 5
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select280",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate279",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_4"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 4
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 5
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_5",
+        "node_6",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh282"
+      },
+      "preds": [
+        "node_8"
+      ],
+      "layer": 7
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 8
+    },
+    {
+      "id": "node_11",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 9
+    },
+    {
+      "id": "node_12",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_9",
+        "node_10",
+        "node_11"
+      ],
+      "layer": 10
+    },
+    {
+      "id": "node_13",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh281"
+      },
+      "preds": [
+        "node_12"
+      ],
+      "layer": 11
+    },
+    {
+      "id": "node_14",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 12
+    },
+    {
+      "id": "node_15",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp1_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 13
+    },
+    {
+      "id": "node_16",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_13",
+        "node_14",
+        "node_15"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_17",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select284",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 15
+    },
+    {
+      "id": "node_18",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate283",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_17"
+      ],
+      "layer": 16
+    },
+    {
+      "id": "node_19",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 17
+    },
+    {
+      "id": "node_20",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 18
+    },
+    {
+      "id": "node_21",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_18",
+        "node_19",
+        "node_20"
+      ],
+      "layer": 19
+    },
+    {
+      "id": "node_22",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh286"
+      },
+      "preds": [
+        "node_21"
+      ],
+      "layer": 20
+    },
+    {
+      "id": "node_23",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 21
+    },
+    {
+      "id": "node_24",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 22
+    },
+    {
+      "id": "node_25",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_22",
+        "node_23",
+        "node_24"
+      ],
+      "layer": 23
+    },
+    {
+      "id": "node_26",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh285"
+      },
+      "preds": [
+        "node_25"
+      ],
+      "layer": 24
+    },
+    {
+      "id": "node_27",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 25
+    },
+    {
+      "id": "node_28",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp2_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 26
+    },
+    {
+      "id": "node_29",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_26",
+        "node_27",
+        "node_28"
+      ],
+      "layer": 27
+    },
+    {
+      "id": "node_30",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select288",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 28
+    },
+    {
+      "id": "node_31",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate287",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_30"
+      ],
+      "layer": 29
+    },
+    {
+      "id": "node_32",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 30
+    },
+    {
+      "id": "node_33",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 31
+    },
+    {
+      "id": "node_34",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_31",
+        "node_32",
+        "node_33"
+      ],
+      "layer": 32
+    },
+    {
+      "id": "node_35",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh290"
+      },
+      "preds": [
+        "node_34"
+      ],
+      "layer": 33
+    },
+    {
+      "id": "node_36",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 34
+    },
+    {
+      "id": "node_37",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 35
+    },
+    {
+      "id": "node_38",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_35",
+        "node_36",
+        "node_37"
+      ],
+      "layer": 36
+    },
+    {
+      "id": "node_39",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh289"
+      },
+      "preds": [
+        "node_38"
+      ],
+      "layer": 37
+    },
+    {
+      "id": "node_40",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 38
+    },
+    {
+      "id": "node_41",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp3_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 39
+    },
+    {
+      "id": "node_42",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_39",
+        "node_40",
+        "node_41"
+      ],
+      "layer": 40
+    },
+    {
+      "id": "node_43",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select292",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 41
+    },
+    {
+      "id": "node_44",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate291",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_43"
+      ],
+      "layer": 42
+    },
+    {
+      "id": "node_45",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 43
+    },
+    {
+      "id": "node_46",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 44
+    },
+    {
+      "id": "node_47",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_44",
+        "node_45",
+        "node_46"
+      ],
+      "layer": 45
+    },
+    {
+      "id": "node_48",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh294"
+      },
+      "preds": [
+        "node_47"
+      ],
+      "layer": 46
+    },
+    {
+      "id": "node_49",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 47
+    },
+    {
+      "id": "node_50",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 48
+    },
+    {
+      "id": "node_51",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_48",
+        "node_49",
+        "node_50"
+      ],
+      "layer": 49
+    },
+    {
+      "id": "node_52",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh293"
+      },
+      "preds": [
+        "node_51"
+      ],
+      "layer": 50
+    },
+    {
+      "id": "node_53",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 51
+    },
+    {
+      "id": "node_54",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp4_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 52
+    },
+    {
+      "id": "node_55",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_52",
+        "node_53",
+        "node_54"
+      ],
+      "layer": 53
+    },
+    {
+      "id": "node_56",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select296",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 54
+    },
+    {
+      "id": "node_57",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate295",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_56"
+      ],
+      "layer": 55
+    },
+    {
+      "id": "node_58",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 56
+    },
+    {
+      "id": "node_59",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 57
+    },
+    {
+      "id": "node_60",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_57",
+        "node_58",
+        "node_59"
+      ],
+      "layer": 58
+    },
+    {
+      "id": "node_61",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh298"
+      },
+      "preds": [
+        "node_60"
+      ],
+      "layer": 59
+    },
+    {
+      "id": "node_62",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 60
+    },
+    {
+      "id": "node_63",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 61
+    },
+    {
+      "id": "node_64",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_61",
+        "node_62",
+        "node_63"
+      ],
+      "layer": 62
+    },
+    {
+      "id": "node_65",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh297"
+      },
+      "preds": [
+        "node_64"
+      ],
+      "layer": 63
+    },
+    {
+      "id": "node_66",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 64
+    },
+    {
+      "id": "node_67",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp5_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 65
+    },
+    {
+      "id": "node_68",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_65",
+        "node_66",
+        "node_67"
+      ],
+      "layer": 66
+    },
+    {
+      "id": "node_69",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select300",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 67
+    },
+    {
+      "id": "node_70",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate299",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_69"
+      ],
+      "layer": 68
+    },
+    {
+      "id": "node_71",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_1_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          7,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          7,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 69
+    },
+    {
+      "id": "node_72",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_1_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 70
+    },
+    {
+      "id": "node_73",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_70",
+        "node_71",
+        "node_72"
+      ],
+      "layer": 71
+    },
+    {
+      "id": "node_74",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh302"
+      },
+      "preds": [
+        "node_73"
+      ],
+      "layer": 72
+    },
+    {
+      "id": "node_75",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_2_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 73
+    },
+    {
+      "id": "node_76",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_2_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          16
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16
+        ]
+      },
+      "preds": [],
+      "layer": 74
+    },
+    {
+      "id": "node_77",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_74",
+        "node_75",
+        "node_76"
+      ],
+      "layer": 75
+    },
+    {
+      "id": "node_78",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh301"
+      },
+      "preds": [
+        "node_77"
+      ],
+      "layer": 76
+    },
+    {
+      "id": "node_79",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_out_kernel",
+        "value": null,
+        "initializer": "glorot_uniform",
+        "dim": [
+          16,
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          16,
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 77
+    },
+    {
+      "id": "node_80",
+      "class_name": "nnodely.layers.parameter.Parameter",
+      "config": {
+        "name": "mlp6_out_bias",
+        "value": null,
+        "initializer": "zeros",
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": [],
+        "trainable": true,
+        "draw": [
+          1
+        ]
+      },
+      "preds": [],
+      "layer": 78
+    },
+    {
+      "id": "node_81",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_78",
+        "node_79",
+        "node_80"
+      ],
+      "layer": 79
+    },
+    {
+      "id": "node_82",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate303",
+        "axis": 0
+      },
+      "preds": [
+        "node_16",
+        "node_29",
+        "node_42",
+        "node_55",
+        "node_68",
+        "node_81"
+      ],
+      "layer": 80
+    },
+    {
+      "id": "node_83",
+      "class_name": "nnodely.layers.arithmetic.Subtract",
+      "config": {
+        "name": "Subtract304"
+      },
+      "preds": [
+        "node_3",
+        "node_82"
+      ],
+      "layer": 81
+    },
+    {
+      "id": "node_84",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select306",
+        "idx": 0,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 82
+    },
+    {
+      "id": "node_85",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate305",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_84"
+      ],
+      "layer": 83
+    },
+    {
+      "id": "node_86",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_85",
+        "node_6",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_87",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh308"
+      },
+      "preds": [
+        "node_86"
+      ],
+      "layer": 84
+    },
+    {
+      "id": "node_88",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_87",
+        "node_10",
+        "node_11"
+      ],
+      "layer": 10
+    },
+    {
+      "id": "node_89",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh307"
+      },
+      "preds": [
+        "node_88"
+      ],
+      "layer": 85
+    },
+    {
+      "id": "node_90",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp1_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_89",
+        "node_14",
+        "node_15"
+      ],
+      "layer": 14
+    },
+    {
+      "id": "node_91",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select310",
+        "idx": 1,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 86
+    },
+    {
+      "id": "node_92",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate309",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_91"
+      ],
+      "layer": 87
+    },
+    {
+      "id": "node_93",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_92",
+        "node_19",
+        "node_20"
+      ],
+      "layer": 19
+    },
+    {
+      "id": "node_94",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh312"
+      },
+      "preds": [
+        "node_93"
+      ],
+      "layer": 88
+    },
+    {
+      "id": "node_95",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_94",
+        "node_23",
+        "node_24"
+      ],
+      "layer": 23
+    },
+    {
+      "id": "node_96",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh311"
+      },
+      "preds": [
+        "node_95"
+      ],
+      "layer": 89
+    },
+    {
+      "id": "node_97",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp2_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_96",
+        "node_27",
+        "node_28"
+      ],
+      "layer": 27
+    },
+    {
+      "id": "node_98",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select314",
+        "idx": 2,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 90
+    },
+    {
+      "id": "node_99",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate313",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_98"
+      ],
+      "layer": 91
+    },
+    {
+      "id": "node_100",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_99",
+        "node_32",
+        "node_33"
+      ],
+      "layer": 32
+    },
+    {
+      "id": "node_101",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh316"
+      },
+      "preds": [
+        "node_100"
+      ],
+      "layer": 92
+    },
+    {
+      "id": "node_102",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_101",
+        "node_36",
+        "node_37"
+      ],
+      "layer": 36
+    },
+    {
+      "id": "node_103",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh315"
+      },
+      "preds": [
+        "node_102"
+      ],
+      "layer": 93
+    },
+    {
+      "id": "node_104",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp3_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_103",
+        "node_40",
+        "node_41"
+      ],
+      "layer": 40
+    },
+    {
+      "id": "node_105",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select318",
+        "idx": 3,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 94
+    },
+    {
+      "id": "node_106",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate317",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_105"
+      ],
+      "layer": 95
+    },
+    {
+      "id": "node_107",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_106",
+        "node_45",
+        "node_46"
+      ],
+      "layer": 45
+    },
+    {
+      "id": "node_108",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh320"
+      },
+      "preds": [
+        "node_107"
+      ],
+      "layer": 96
+    },
+    {
+      "id": "node_109",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_108",
+        "node_49",
+        "node_50"
+      ],
+      "layer": 49
+    },
+    {
+      "id": "node_110",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh319"
+      },
+      "preds": [
+        "node_109"
+      ],
+      "layer": 97
+    },
+    {
+      "id": "node_111",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp4_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_110",
+        "node_53",
+        "node_54"
+      ],
+      "layer": 53
+    },
+    {
+      "id": "node_112",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select322",
+        "idx": 4,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 98
+    },
+    {
+      "id": "node_113",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate321",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_112"
+      ],
+      "layer": 99
+    },
+    {
+      "id": "node_114",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_113",
+        "node_58",
+        "node_59"
+      ],
+      "layer": 58
+    },
+    {
+      "id": "node_115",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh324"
+      },
+      "preds": [
+        "node_114"
+      ],
+      "layer": 100
+    },
+    {
+      "id": "node_116",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_115",
+        "node_62",
+        "node_63"
+      ],
+      "layer": 62
+    },
+    {
+      "id": "node_117",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh323"
+      },
+      "preds": [
+        "node_116"
+      ],
+      "layer": 101
+    },
+    {
+      "id": "node_118",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp5_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_117",
+        "node_66",
+        "node_67"
+      ],
+      "layer": 66
+    },
+    {
+      "id": "node_119",
+      "class_name": "nnodely.layers.partitions.Select",
+      "config": {
+        "name": "Select326",
+        "idx": 5,
+        "axis": 0,
+        "keep_dim": false
+      },
+      "preds": [
+        "node_2"
+      ],
+      "layer": 102
+    },
+    {
+      "id": "node_120",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate325",
+        "axis": 0
+      },
+      "preds": [
+        "node_0",
+        "node_119"
+      ],
+      "layer": 103
+    },
+    {
+      "id": "node_121",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_1",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_120",
+        "node_71",
+        "node_72"
+      ],
+      "layer": 71
+    },
+    {
+      "id": "node_122",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh328"
+      },
+      "preds": [
+        "node_121"
+      ],
+      "layer": 104
+    },
+    {
+      "id": "node_123",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_2",
+        "kernel": true,
+        "bias": true,
+        "features": 16,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_122",
+        "node_75",
+        "node_76"
+      ],
+      "layer": 75
+    },
+    {
+      "id": "node_124",
+      "class_name": "nnodely.layers.activations.Tanh",
+      "config": {
+        "name": "Tanh327"
+      },
+      "preds": [
+        "node_123"
+      ],
+      "layer": 105
+    },
+    {
+      "id": "node_125",
+      "class_name": "nnodely.layers.linear.Linear",
+      "config": {
+        "name": "mlp6_out",
+        "kernel": true,
+        "bias": true,
+        "features": 1,
+        "axis": null,
+        "shared_kernel": false
+      },
+      "preds": [
+        "node_124",
+        "node_79",
+        "node_80"
+      ],
+      "layer": 79
+    },
+    {
+      "id": "node_126",
+      "class_name": "nnodely.layers.partitions.Concatenate",
+      "config": {
+        "name": "Concatenate329",
+        "axis": 0
+      },
+      "preds": [
+        "node_90",
+        "node_97",
+        "node_104",
+        "node_111",
+        "node_118",
+        "node_125"
+      ],
+      "layer": 106
+    },
+    {
+      "id": "node_127",
+      "class_name": "nnodely.layers.gradient.Gradient",
+      "config": {
+        "name": "Gradient330",
+        "order": 1,
+        "wrt": 0
+      },
+      "preds": [
+        "node_126"
+      ],
+      "layer": 107
+    },
+    {
+      "id": "node_128",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction2",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "ForwardDynamics",
+          "config": {
+            "name": "forward_dynamics_1",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "model": "/home/dema/projects/friction_z1/v2/assets/unitree_z1/z1.xml",
+            "joints": [
+              "joint1",
+              "joint2",
+              "joint3",
+              "joint4",
+              "joint5",
+              "joint6"
+            ],
+            "dt": 0.01,
+            "gravity": 9.81,
+            "armature": 0.01
+          },
+          "registered_name": "friction_z1>ForwardDynamics"
+        }
+      },
+      "preds": [
+        "node_0",
+        "node_2",
+        "node_83",
+        "node_127"
+      ],
+      "layer": 108
+    },
+    {
+      "id": "node_129",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply331"
+      },
+      "preds": [
+        "node_1",
+        "node_128"
+      ],
+      "layer": 109
+    },
+    {
+      "id": "node_130",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add332"
+      },
+      "preds": [
+        "node_2",
+        "node_129"
+      ],
+      "layer": 110
+    },
+    {
+      "id": "node_131",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply333"
+      },
+      "preds": [
+        "node_1",
+        "node_130"
+      ],
+      "layer": 111
+    },
+    {
+      "id": "node_132",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add334"
+      },
+      "preds": [
+        "node_0",
+        "node_131"
+      ],
+      "layer": 112
+    },
+    {
+      "id": "node_133",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "q_next"
+      },
+      "preds": [
+        "node_132"
+      ]
+    },
+    {
+      "id": "node_134",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "dq_next"
+      },
+      "preds": [
+        "node_130"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_2",
+    "node_3"
+  ],
+  "outputs": [
+    "node_133",
+    "node_134"
+  ]
+}

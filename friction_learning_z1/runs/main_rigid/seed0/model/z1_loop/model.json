@@ -1,0 +1,209 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "z1",
+    "optional_inputs": []
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "q",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 3,
+      "feedback": {
+        "update": "node_8",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.parameter.Constant",
+      "config": {
+        "name": "Constant5",
+        "value": [
+          0.009999999776482582
+        ],
+        "dim": [
+          1
+        ],
+        "tw": null,
+        "seq": []
+      },
+      "preds": [],
+      "layer": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "dq",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 4,
+      "feedback": {
+        "update": "node_6",
+        "init": null,
+        "hidden": false,
+        "hidden_by_user": false
+      }
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "tau",
+        "dim": [
+          6
+        ],
+        "seq": [],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 5
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.function.KerasFunction",
+      "config": {
+        "name": "KerasFunction1",
+        "function": {
+          "module": "z1_dynamics",
+          "class_name": "ForwardDynamics",
+          "config": {
+            "name": "forward_dynamics",
+            "trainable": true,
+            "dtype": {
+              "module": "keras",
+              "class_name": "DTypePolicy",
+              "config": {
+                "name": "float32"
+              },
+              "registered_name": null
+            },
+            "model": "/home/dema/projects/friction_z1/v2/assets/unitree_z1/z1.xml",
+            "joints": [
+              "joint1",
+              "joint2",
+              "joint3",
+              "joint4",
+              "joint5",
+              "joint6"
+            ],
+            "dt": 0.0,
+            "gravity": 9.81,
+            "armature": 0.01
+          },
+          "registered_name": "friction_z1>ForwardDynamics"
+        }
+      },
+      "preds": [
+        "node_0",
+        "node_2",
+        "node_3"
+      ],
+      "layer": 2
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply11"
+      },
+      "preds": [
+        "node_1",
+        "node_4"
+      ],
+      "layer": 3
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add12"
+      },
+      "preds": [
+        "node_2",
+        "node_5"
+      ],
+      "layer": 4
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.arithmetic.Multiply",
+      "config": {
+        "name": "Multiply13"
+      },
+      "preds": [
+        "node_1",
+        "node_6"
+      ],
+      "layer": 5
+    },
+    {
+      "id": "node_8",
+      "class_name": "nnodely.layers.arithmetic.Add",
+      "config": {
+        "name": "Add14"
+      },
+      "preds": [
+        "node_0",
+        "node_7"
+      ],
+      "layer": 6
+    },
+    {
+      "id": "node_9",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "q_next"
+      },
+      "preds": [
+        "node_8"
+      ]
+    },
+    {
+      "id": "node_10",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "dq_next"
+      },
+      "preds": [
+        "node_6"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_2",
+    "node_3"
+  ],
+  "outputs": [
+    "node_9",
+    "node_10"
+  ]
+}

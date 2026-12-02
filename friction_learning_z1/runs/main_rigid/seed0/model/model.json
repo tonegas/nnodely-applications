@@ -1,0 +1,152 @@
+{
+  "format": "nnodely",
+  "version": 18,
+  "model": {
+    "name": "z1",
+    "optional_inputs": [
+      0,
+      1
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_0",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "q",
+        "dim": [
+          6
+        ],
+        "seq": [
+          -1
+        ],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 0
+    },
+    {
+      "id": "node_1",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "dq",
+        "dim": [
+          6
+        ],
+        "seq": [
+          -1
+        ],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 1
+    },
+    {
+      "id": "node_2",
+      "class_name": "nnodely.layers.input.Input",
+      "config": {
+        "name": "tau",
+        "dim": [
+          6
+        ],
+        "seq": [
+          -1
+        ],
+        "tw": [
+          1,
+          0
+        ]
+      },
+      "preds": [],
+      "input": 2
+    },
+    {
+      "id": "node_3",
+      "class_name": "nnodely.layers.loop.Loop",
+      "config": {
+        "name": "z1_loop",
+        "feedback": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "returns": [
+          0,
+          1
+        ],
+        "seq": null,
+        "collect": true
+      },
+      "preds": [
+        "node_0",
+        "node_1",
+        "node_2"
+      ],
+      "layer": 0,
+      "model": "z1_loop",
+      "model_id": 0
+    },
+    {
+      "id": "node_4",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "z1_loop_q_next",
+        "loop_index": 0
+      },
+      "preds": [
+        "node_3"
+      ]
+    },
+    {
+      "id": "node_5",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "q_next"
+      },
+      "preds": [
+        "node_4"
+      ]
+    },
+    {
+      "id": "node_6",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "z1_loop_dq_next",
+        "loop_index": 1
+      },
+      "preds": [
+        "node_3"
+      ]
+    },
+    {
+      "id": "node_7",
+      "class_name": "nnodely.layers.output.Output",
+      "config": {
+        "name": "dq_next"
+      },
+      "preds": [
+        "node_6"
+      ]
+    }
+  ],
+  "inputs": [
+    "node_0",
+    "node_1",
+    "node_2"
+  ],
+  "outputs": [
+    "node_5",
+    "node_7"
+  ]
+}
