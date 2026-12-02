@@ -1,0 +1,5 @@
+dataset/pendulum_data_swingup.csv
+*_model/
+*_run.ipynb
+.ipynb_checkpoints/
+__pycache__/
