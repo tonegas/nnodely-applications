@@ -4,7 +4,7 @@ Code and data to reproduce the inverted pendulum on a cart (IPC) experiments of 
 
 **Model-Structured Neural Networks for Dynamics Learning of Physical Systems: A Compositional Modeling Approach with nnodely**
 
-Seven models learn the dynamics of a real Quanser IP-02 cart-pole from measured swing-up runs. Each is trained
+Six models learn the dynamics of a real Quanser IP-02 cart-pole from measured swing-up runs. Each is trained
 on five training splits of the runs, with five seeds per split, and tested on the same held-out runs.
 
 | Notebook | Model |
@@ -13,13 +13,10 @@ on five training splits of the runs, with five seeds per split, and tested on th
 | `MSNN/ipc_pann/ipc_pann.ipynb` | Physics-Augmented Neural Network (PANN) |
 | `MSNN/ipc_lfir/ipc_lfir.ipynb` | Learned FIR Filter Model (LFIR) |
 | `MSNN/ipc_mlp/ipc_mlp.ipynb` | Multi-Layer Perceptron (MLP) |
-| `base_models/DeLaN/ipc_delan.ipynb` | Deep Lagrangian Network (DeLaN) |
-| `base_models/hnn/ipc_hnn.ipynb` | Hamiltonian Neural Network (HNN), in its Dissipative SymODEN form |
-| `base_models/node/ipc_node.ipynb` | Neural ODE (NODE) |
+| `MSNN/ipc_eql/ipc_eql.ipynb` | Equation Learner (EQL) |
+| `MSNN/ipc_pnm_powell/ipc_pnm_powell.ipynb` | PNM trained with Powell's method |
 
-The models in `MSNN/` are built with [nnodely](https://github.com/tonegas/nnodely) (Keras 3, JAX backend). The
-baselines in `base_models/` are written in JAX and share their data, training and evaluation code in
-`base_models/baselines.py`.
+The models are built with [nnodely](https://github.com/tonegas/nnodely) (Keras 3, JAX backend).
 
 ## Setup
 
@@ -71,13 +68,17 @@ of the largest split.
 
 Training uses the windows of the swing-up, where the pendulum is upright for at most 20% of the steps: first one step
 ahead, then on rollouts of 100 steps. The PANN trains its physics and then its residual network in two more stages.
+`ipc_pnm_powell` trains the PNM through the same two stages with Powell's method (scipy), which uses no gradient,
+instead of Adam.
 
 ## Results
 
 `results/<notebook>_splits.csv` holds the results of the runs reported in the paper, one row per split and seed:
 
 - `train`, `val`, `seed`: the split, in % of the runs, and the seed; `train_runs`, `val_runs`: the runs of the split;
-- `epochs_stage<i>`: the epochs of each training stage, which stops early on the validation loss;
+- `epochs_stage<i>`: the epochs of each training stage, which stops early on the validation loss; for
+  `ipc_pnm_powell`, `iterations_stage<i>` and `evaluations_stage<i>`: the iterations of Powell's method and the
+  evaluations of the loss;
 - `val_loss`: the validation loss of the last stage;
 - `test_loss`: the loss on rollouts of 300 steps of the test runs;
 - `test_swing_loss`: the loss on rollouts of 150 steps of the swing-up in the test runs;
@@ -85,9 +86,3 @@ ahead, then on rollouts of 100 steps. The PANN trains its physics and then its r
   `theta_error` (pendulum angle), `thetad_error` (angular velocity). The loss is their sum. The MLP is trained on the
   sin and cos of the angle, `theta_error_s` and `theta_error_c`, which its loss includes;
 - the identified physical parameters, for the models that have them, and `time`, the training time in seconds.
-
-## Third-party code
-
-`base_models/DeLaN/jax_DeLaN_model.py` is the DeLaN implementation of M. Lutter,
-[github.com/milutter/deep_lagrangian_networks](https://github.com/milutter/deep_lagrangian_networks), unchanged, under
-the MIT license in `base_models/DeLaN/LICENSE`.
