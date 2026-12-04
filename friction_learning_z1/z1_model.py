@@ -16,8 +16,6 @@ Scheduling (the cells):
                gravity torque from ADAM: a function of the whole configuration
                (joints without load use their angle only)
     cartesian  the product of the angles of all six joints
-
-terms = "mlp" is the grey-box baseline: f_j = MLP_j(q, dq_j), two tanh layers.
 """
 
 from dataclasses import dataclass, field
@@ -30,10 +28,8 @@ from nnodely import (
     Concatenate,
     Exp,
     Fuzzify,
-    Gradient,
     Input,
     KerasFunction,
-    Linear,
     LocalModel,
     Modely,
     Ode,
@@ -44,7 +40,7 @@ from nnodely import (
     Tanh,
 )
 
-from z1_dynamics import ARMATURE, GRAVITY, MODEL, DeLaNDynamics, ForwardDynamics, GravityTorque, NeuralODE
+from z1_dynamics import ARMATURE, GRAVITY, MODEL, ForwardDynamics, GravityTorque
 
 N_JOINTS = 6
 TERMS = {
@@ -52,7 +48,6 @@ TERMS = {
     "viscous": ("Kv",),
     "coulomb": ("Kv", "Kc"),
     "stribeck": ("Kv", "Kc", "Ks", "w"),
-    "mlp": (),  # grey-box: a small network per joint (see Friction.mlp)
 }
 INIT = {"Kv": 1.0, "Kc": 0.5, "Ks": 0.8, "w": 10.0}
 
@@ -69,8 +64,6 @@ class FrictionConfig:
     centers: list = field(default_factory=lambda: [[-1.0, 1.0]] * N_JOINTS)  # angle centers per joint
     load_centers: list = field(default_factory=lambda: [None] * N_JOINTS)  # |tau_g| centers per joint, or None
     alpha: float = 50.0  # slope of the smoothed sign
-    hidden: int = 32  # "mlp": width of the two hidden layers
-    residual: int = 0  # width of a residual network per joint added to the structured friction (0: none)
 
 
 def centers_from_data(sims, n, placement="range", model=MODEL):
@@ -137,25 +130,6 @@ class Friction:
             for j, c in enumerate(config.load_centers)
         ]
         self.gravity = KerasFunction(GravityTorque(model)) if config.scheduling == "load" else None
-        if config.terms == "mlp":
-            # f_j = MLP_j(q, dq_j): it reads dq_j alone, so the gradient of
-            # the sum of the f_j along dq is the diagonal slope.
-            h = config.hidden
-            self.mlp = [
-                (Linear(features=h, name=f"mlp{j + 1}_1"), Linear(features=h, name=f"mlp{j + 1}_2"),
-                 Linear(features=1, name=f"mlp{j + 1}_out"))
-                for j in range(N_JOINTS)
-            ]
-        if config.residual:
-            # A residual network per joint, r_j(q, dq_j), added to the
-            # structured friction; its output layer starts at zero, so the
-            # model starts as the structured one.
-            h = config.residual
-            self.res = [
-                (Linear(features=h, name=f"res{j + 1}_1"), Linear(features=h, name=f"res{j + 1}_2"),
-                 Linear(features=1, kernel="zeros", name=f"res{j + 1}_out"))
-                for j in range(N_JOINTS)
-            ]
         self.local = [
             LocalModel(self._cell(j), vectorized=True, name=f"friction_{j + 1}")
             for j in range(N_JOINTS)
@@ -225,20 +199,8 @@ class Friction:
             for j in range(N_JOINTS)
         ]
 
-    def _mlp(self, q, dq, layers=None):
-        out = []
-        for j, (l1, l2, l3) in enumerate(layers or self.mlp):
-            x = Concatenate()([q, Select(j)(dq)])
-            out.append(l3(Tanh()(l2(Tanh()(l1(x))))))
-        return Concatenate()(out)
-
     def __call__(self, q, dq, slope=False):
-        """The friction torques (dim 6), or their slopes d f_j / d dq_j.
-        For "mlp", q and dq must be the model's Inputs (the slope is a
-        Gradient with respect to dq)."""
-        if self.config.terms == "mlp":
-            f = self._mlp(q, dq)
-            return Gradient(wrt=dq)(f) if slope else f
+        """The friction torques (dim 6), or their slopes d f_j / d dq_j."""
         if not TERMS[self.config.terms]:
             return None
         acts = self.activations(q)
@@ -250,27 +212,19 @@ class Friction:
                 torques.append(self._cell(j, slope)([v]))
             else:
                 torques.append(local[j]([v], acts[j]))
-        f = Concatenate()(torques)
-        if self.config.residual:
-            r = self._mlp(q, dq, self.res)
-            f = f + (Gradient(wrt=dq)(r) if slope else r)
-        return f
+        return Concatenate()(torques)
 
     def model(self, name="friction"):
         """A model of the friction alone: f from q, dq."""
         q, dq = Input("q", dim=N_JOINTS, tw=1), Input("dq", dim=N_JOINTS, tw=1)
-        dq_only = self.config.scheduling == "global" and self.config.terms != "mlp" and not self.config.residual
+        dq_only = self.config.scheduling == "global"
         inputs = [dq] if dq_only else [q, dq]
         return Modely(name, inputs=inputs, outputs=[Output("f", self(q, dq))])
 
 
 class Z1:
-    """The step of the Z1 dynamics: states q, dq (dim 6), input tau.
-
-    rigid "adam": the rigid-body dynamics from the robot's description (ADAM);
-    "delan": learned by a Deep Lagrangian Network (z1_dynamics.DeLaNDynamics);
-    "node": a neural ODE, ddq = MLP(q, dq, tau), no physics (z1_dynamics.NeuralODE;
-    use it with friction terms "none").
+    """The step of the Z1 dynamics: states q, dq (dim 6), input tau. The
+    rigid-body dynamics come from the robot's description (ADAM).
 
     method "implicit" (default): semi-implicit Euler with the friction
     linearized implicitly, as MuJoCo integrates damping,
@@ -279,20 +233,11 @@ class Z1:
     """
 
     def __init__(self, friction: FrictionConfig, dt=0.01, method="implicit", model=MODEL, gravity=GRAVITY,
-                 armature=ARMATURE, rigid="adam", delan_hidden=64, node_hidden=128, node_depth=2, node_stats=None):
+                 armature=ARMATURE):
         self.dt, self.method = dt, method
-        self.friction_model = model
         self.friction = Friction(friction, model=model)
-        if rigid == "delan":
-            # One layer, so the plain and the implicit dynamics share its weights.
-            self.delan = DeLaNDynamics(hidden=delan_hidden, dt=dt)
-            self.fd = self.fd_implicit = KerasFunction(self.delan)
-        elif rigid == "node":
-            self.node = NeuralODE(hidden=node_hidden, depth=node_depth, **(node_stats or {}))
-            self.fd = self.fd_implicit = KerasFunction(self.node)
-        else:
-            self.fd = KerasFunction(ForwardDynamics(model, gravity=gravity, armature=armature))
-            self.fd_implicit = KerasFunction(ForwardDynamics(model, dt=dt, gravity=gravity, armature=armature))
+        self.fd = KerasFunction(ForwardDynamics(model, gravity=gravity, armature=armature))
+        self.fd_implicit = KerasFunction(ForwardDynamics(model, dt=dt, gravity=gravity, armature=armature))
 
     def ddq(self, q, dq, tau, implicit=False):
         f = self.friction(q, dq)

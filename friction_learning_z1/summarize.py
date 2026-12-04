@@ -1,7 +1,7 @@
 """Collect runs/*/seed*/metrics.json into tables (mean ± std over seeds).
 
     python summarize.py              # every run folder
-    python summarize.py msnn_joint pbm_ls --set ood_fast
+    python summarize.py msnn_load --set ood_fast
 
 Errors are averaged over the six joints. Rollout errors are the q RMSE at the
 end of the horizon (rad). "div" counts windows whose rollout diverged.
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-ORDER = ["oracle", "rigid", "pbm_ls", "pbm_g", "msnn_joint", "msnn_load", "msnn_cartesian", "greybox_mlp", "delan", "lstm", "node"]
+ORDER = ["msnn_load", "msnn_joint", "msnn_cartesian", "msnn_global"]
 
 
 def load(tag):
@@ -49,7 +49,7 @@ def table(tags, set_name, horizons=("10", "100", "500")):
         ep = []
         for _, h in runs:
             e1 = h.get("stage1", {}).get("epochs", "-")
-            e2 = h.get("stage2", h.get("lstm", {})).get("epochs", "-")
+            e2 = h.get("stage2", {}).get("epochs", "-")
             ep.append(f"{e1}/{e2}")
         one = [np.mean(m[set_name]["one_step_dq_rmse"]) for m in ms]
         roll = [[np.mean(m[set_name]["rollout"][h]["q_rmse_final"]) if h in m[set_name]["rollout"] else np.nan
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     ap.add_argument("tags", nargs="*")
     ap.add_argument("--set", default="test")
     args = ap.parse_args()
-    found = [p.name for p in (ROOT / "runs").iterdir() if p.is_dir()]
+    found = [p.name for p in (ROOT / "runs").iterdir() if p.is_dir() and any(p.glob("seed*/metrics.json"))]
     tags = args.tags or [t for t in ORDER if t in found] + sorted(t for t in found if t not in ORDER)
     print(f"### {args.set}\n")
     print(table(tags, args.set))

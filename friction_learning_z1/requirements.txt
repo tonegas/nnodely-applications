@@ -3,11 +3,6 @@ keras==3.15.1
 jax==0.12.1
 adam-robotics==0.5.0
 mujoco==4.0.1
-optuna==5.1.0
 numpy
-scipy
 pandas
 matplotlib
-onnx
-onnxruntime
-jax2onnx
