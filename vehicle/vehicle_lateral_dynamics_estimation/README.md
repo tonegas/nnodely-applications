@@ -1,48 +1,61 @@
-# Yaw Rate and Yaw Estimation
+# Yaw Rate and Yaw Estimation (Ferrari 250 LM)
 
-This repository contains the scripts related to the presented project on **yaw rate and yaw estimation**.
+A Model-Structured Neural Network (MSNN), built with nnodely 2, that predicts the yaw rate and the yaw angle of a
+Ferrari 250 LM from real telemetry.
 
-## Project Structure
+This folder holds the MSNN alone. The full case study, with the models the MSNN is compared with, is in
+[EAAI-case-studies](https://github.com/tonegas/EAAI-case-studies).
+The previous version of this case study (nnodely 1.5.4) is in the branch `nnodely-v1.5.5`.
 
-- **parameters/**
-  Vehicle parameters (`params.csv`) and dataset statistics (`data_info.csv`) used to build and normalize the models.
+## Setup
 
-- **telemetries/**
-  Preprocessed datasets, split into `training/`, `validation/` and `test/`.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-- **build_datasets.py**
-  Downloads the raw telemetry data (from *Revs*), preprocesses and downsamples it, and writes the split datasets to `telemetries/` and the vehicle/dataset parameters to `parameters/`.
+Tested with Python 3.12, nnodely 2.0.0, Keras 3.15.1 and JAX 0.12.1 (JAX backend, CPU).
+Run every command from this folder.
 
-- **MSNN.py**
-  Defines the **Model-Structured Neural Network (MS-NN)**: FIR dynamics combined with a fuzzy local-model understeer correction. Contains three functions: `initialize_model` (network structure), `train_model` (training), and `analyse_model` (inference/evaluation).
+## Usage
 
-- **NN.py**
-  Defines the **black-box Neural Network (BB-NN)** baseline: raw sliding-window signals (speed, acceleration, steering), directly concatenated, feeding a plain MLP — no FIR or fuzzy preprocessing. Same three-function structure as `MSNN.py`.
+Evaluate the trained models delivered in `trained_models/` (one per seed) on the test data:
 
-- **main_MSNN.py** / **main_NN.py**
-  Entry-point scripts for the MS-NN and BB-NN models respectively. Each loops over `N_MODELS` random seeds, and two flags select the mode:
-  - `train = True`: trains `N_MODELS` fresh models (via `initialize_model` + `train_model`) and saves a checkpoint per seed to `trained_models/`.
-  - `analyse = True`: loads the `N_MODELS` pretrained checkpoints from `trained_models/` and reports the ensemble yaw / yaw-rate RMSE (mean ± standard error), saving a prediction plot for seed 0.
+```bash
+python evaluate.py                  # seeds 0-9
+python evaluate.py --seeds 0 3      # some seeds only
+```
 
-- **plots.py**
-  Loads one trained MS-NN and one trained BB-NN checkpoint and plots their yaw angle / yaw rate predictions against measured test data, saving `Fig/results.pdf`.
+Plot the predictions of one model over a 25 s test window against the measured data (saved to `Fig/trajectory.pdf`):
 
-- **trained_models/**
-  Pretrained model checkpoints (`.json`), one per ensemble member, loaded by the `analyse = True` path of `main_MSNN.py` / `main_NN.py` and by `plots.py`.
+```bash
+python plot_trajectory.py                       # seed 0, window 5
+python plot_trajectory.py --seed 3 --window 2   # windows 0-15
+```
 
-- **Fig/**
-  Figures and results obtained from the experiments.
+Train a model. It is saved to `trained_models/MSNN_<seed>`, replacing the delivered one:
 
-## How to Run the Project
+```bash
+python train.py --seed 0
+```
 
-1. Run `build_datasets.py` to download and preprocess the raw telemetry into `telemetries/` (skip this step if `telemetries/` is already populated, as delivered here).
+Rebuild the datasets from the raw telemetry (optional: `telemetries/` is already populated):
 
-2. Run `main_MSNN.py` or `main_NN.py`:
-   - Set `train = True` to retrain the ensemble from scratch (saves new checkpoints to `trained_models/`).
-   - Set `analyse = True` to load the pretrained checkpoints in `trained_models/` and compute ensemble RMSE statistics.
+```bash
+python build_datasets.py
+```
 
-3. Run `plots.py` to reproduce the prediction comparison plot in `Fig/results.pdf`.
+## Files
 
-## Notes
-
-- Make sure all required Python dependencies (including `nnodely`) are installed before running the scripts.
+| File / folder | Content |
+|---|---|
+| `f250lm_model.py` | The model: `centres()` (operating points of the local models) and `build_step()` (one prediction step). |
+| `train.py` | Training and evaluation protocol (rollout and loss, data windows, optimiser, test metrics); trains one seed. |
+| `evaluate.py` | Test metrics of the trained models. |
+| `plot_trajectory.py` | Prediction plot of one test window. |
+| `build_datasets.py` | Downloads the telemetry (Stanford REVS, *2014 Targa Sixty-Six*) and writes `telemetries/` and `parameters/`. |
+| `telemetries/` | Datasets: `training/`, `validation/`, `test/`. |
+| `parameters/` | Vehicle parameters and data ranges used to build the model. |
+| `trained_models/` | One trained model per seed, saved with nnodely. |
+| `Fig/` | Output figures. |
